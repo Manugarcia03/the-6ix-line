@@ -36,21 +36,21 @@ export default function Shell({ children }: { children: React.ReactNode }) {
           <ul className="space-y-2.5">
             {lines.map((l) => (
               <li key={l.id} className="flex items-center gap-2 text-sm">
-                <span className="grid h-5 w-5 place-items-center rounded-full text-[10px] font-semibold text-white" style={{ background: l.color }}>{l.letter}</span>
+                <span className="grid h-5 w-5 place-items-center rounded-full text-[10px] font-bold text-ink" style={{ background: l.color }}>{l.letter}</span>
                 {l.team}
               </li>
             ))}
           </ul>
         </div>
         {userId ? (
-          <Link href="/profile" className="card mt-auto flex items-center gap-2.5 p-3 text-xs hover:border-cream">
-            <span className="grid h-8 w-8 place-items-center rounded-full font-display text-sm font-semibold text-white" style={{ background: lines.find((l) => l.letter === profile.line)?.color ?? "var(--color-cream)" }}>
+          <Link href="/profile" className="card mt-auto flex items-center gap-2.5 p-3 text-xs hover:border-muted">
+            <span className="grid h-8 w-8 place-items-center rounded-full font-display text-sm font-bold text-ink" style={{ background: lines.find((l) => l.letter === profile.line)?.color ?? "var(--color-cream)" }}>
               {(profile.name || "?")[0]?.toUpperCase()}
             </span>
             <span className="min-w-0"><span className="block truncate text-sm text-cream">{profile.name || "Rider"}</span><span className="text-muted">{profile.line ? `Line ${profile.line}` : "Pick your line"}</span></span>
           </Link>
         ) : (
-          <Link href="/signin" className="card mt-auto block p-3 text-xs hover:border-cream">
+          <Link href="/signin" className="card mt-auto block p-3 text-xs hover:border-muted">
             <p className="flex items-center gap-2"><span className="h-2 w-2 rounded-full bg-sun" /> Riding as guest</p>
             <p className="mt-1 text-muted">Sign in to keep your uploads and share with your team</p>
           </Link>
@@ -60,7 +60,7 @@ export default function Shell({ children }: { children: React.ReactNode }) {
       <nav className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-4 border-t border-hair bg-ink/95 px-2 pb-[max(env(safe-area-inset-bottom),8px)] pt-2 backdrop-blur md:hidden">
         {NAV.map(({ href, label, icon: Icon }) => (
           <Link key={href} href={href} className="flex flex-col items-center gap-1 text-[11px]">
-            <span className={`grid h-8 w-12 place-items-center rounded-xl ${active(href) ? "bg-cream text-surface" : "text-muted"}`}><Icon size={18} /></span>
+            <span className={`grid h-8 w-12 place-items-center rounded-xl ${active(href) ? "bg-sun text-ink" : "text-muted"}`}><Icon size={18} /></span>
             <span className={active(href) ? "text-cream" : "text-muted"}>{label}</span>
           </Link>
         ))}

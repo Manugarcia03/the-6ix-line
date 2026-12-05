@@ -48,19 +48,19 @@ export default function SignInPage() {
         {[["30%", "32%"], ["52%", "38%"], ["79%", "45%"]].map(([l, t]) => <span key={l} className="absolute h-7 w-7 -translate-y-1/2 rounded-full border-[5px] border-ink bg-cream" style={{ left: l, top: t }} />)}
         <div className="absolute left-12 top-12"><Logo /></div>
         <div className="absolute bottom-12 left-12 max-w-sm">
-          <p className="font-display text-4xl font-semibold leading-tight">{APP_TAGLINE}</p>
+          <p className="font-display text-4xl font-bold leading-tight">{APP_TAGLINE}</p>
           <p className="mt-2 font-mono text-xs uppercase tracking-widest text-muted">{EVENT_NAME}</p>
         </div>
       </div>
       <div className="flex flex-col justify-center px-6 py-10 sm:px-12">
         <div className="mx-auto w-full max-w-sm">
           <div className="mb-8 lg:hidden"><Logo /></div>
-          <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-sunink">Rider pass</p>
-          <h1 className="mt-1 font-display text-3xl font-semibold">{mode === "signin" ? "Welcome back" : "Get your pass"}</h1>
+          <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-sun">Rider pass</p>
+          <h1 className="mt-1 font-display text-3xl font-bold">{mode === "signin" ? "Welcome back" : "Get your pass"}</h1>
           <p className="mt-1 text-sm text-muted">Keep your uploads, find photos of your team, share team-only tickets.</p>
-          <div className="mt-6 flex rounded-lg bg-ink p-1 text-sm">
+          <div className="mt-6 flex rounded-full border border-hair p-1 text-sm">
             {(["signin", "signup"] as const).map((m) => (
-              <button key={m} onClick={() => { setMode(m); setMsg(null); }} className={`flex-1 rounded-md py-2 ${mode === m ? "bg-cream font-semibold text-surface" : "text-muted"}`}>{m === "signin" ? "Sign in" : "Create account"}</button>
+              <button key={m} onClick={() => { setMode(m); setMsg(null); }} className={`flex-1 rounded-full py-2 ${mode === m ? "bg-cream font-semibold text-ink" : "text-muted"}`}>{m === "signin" ? "Sign in" : "Create account"}</button>
             ))}
           </div>
           <form onSubmit={submit} className="mt-5 space-y-3">
