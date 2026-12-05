@@ -8,7 +8,7 @@ import Logo from "@/components/Logo";
 import Pigeon from "@/components/Pigeon";
 import { EVENT_NAME } from "@/lib/config";
 
-const ROUTE = ["#EE6A55", "#F07A2B", "#7D9B3C", "#4AA8E8", "#6E4FD8", "#D6AD55", "#7D9B3C"];
+const ROUTE = ["#D6AD55", "#EE6A55", "#F07A2B", "#7D9B3C", "#4AA8E8", "#6E4FD8", "#7D9B3C"];
 // fan layout: x offset (%), height (px at md), rotation, order from center
 const FAN = [
   { x: -3, h: 0.42, r: -4 }, { x: 12, h: 0.56, r: -2 }, { x: 26, h: 0.7, r: -1 }, { x: 50, h: 0.86, r: 0 },
@@ -34,12 +34,12 @@ export default function Splash() {
         @keyframes p6-bob { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-3px) } }
         @media (prefers-reduced-motion: reduce) { .p6-anim { animation: none !important; opacity: 1 !important } }
       `}</style>
-      <header className="relative z-10 flex flex-col items-center px-6 pt-10 text-center md:pt-14">
+      <header className="relative z-10 flex flex-col items-center px-6 pt-8 text-center md:pt-10">
         <Logo />
         <p className="mt-3 font-mono text-[11px] uppercase tracking-[0.14em] text-muted">
           {EVENT_NAME}{count !== null ? ` · ${count.toLocaleString()} photos` : ""} · {lines.length || 5} lines
         </p>
-        <h1 className="mt-6 font-display text-5xl font-semibold leading-[0.95] tracking-[-0.04em] sm:text-6xl md:text-8xl">
+        <h1 className="mt-5 font-display text-5xl font-semibold leading-[0.95] tracking-[-0.04em] sm:text-6xl md:text-7xl lg:text-8xl">
           Every moment,<br />one stop at a time.
         </h1>
         <p className="mt-5 max-w-lg text-base text-muted md:text-lg">The shared photo line for {EVENT_NAME.replace(/ \d{4}$/, "")}. Board your shots, ride back through the weekend.</p>
@@ -49,7 +49,7 @@ export default function Splash() {
         </div>
       </header>
 
-      <div className="relative mt-10 h-[340px] w-full flex-1 sm:h-[400px] md:mt-12 md:h-[460px]">
+      <div className="relative mt-auto h-[34vh] min-h-[220px] w-full pt-16 md:h-[40vh]">
         {FAN.map((f, i) => {
           const p = slot(i);
           const delay = ORDER.indexOf(i) * 90;
