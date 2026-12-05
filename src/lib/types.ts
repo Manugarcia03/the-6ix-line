@@ -17,6 +17,7 @@ export type Photo = {
   created_at: string;
   orientation: "landscape" | "portrait" | "square" | null;
   liked: number;
+  owner_id: string | null;
 };
 export type Share = {
   id: string;
@@ -25,4 +26,6 @@ export type Share = {
   format: string | null;
   note: string | null;
   created_at: string;
+  visibility?: "public" | "hackers" | "team";
+  line?: string | null;
 };

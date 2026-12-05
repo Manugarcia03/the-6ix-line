@@ -8,22 +8,25 @@ import Logo from "@/components/Logo";
 import TicketCard from "@/components/TicketCard";
 import QuietPlatform from "@/components/QuietPlatform";
 import { useLines, useStops } from "@/lib/useData";
+import { useAuth } from "@/lib/auth";
 import { EVENT_NAME } from "@/lib/config";
 
 export default function TicketPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
   const stops = useStops();
   const lines = useLines();
+  const { userId, ready } = useAuth();
   const [share, setShare] = useState<Share | null | undefined>(undefined);
   const [photos, setPhotos] = useState<Photo[]>([]);
   useEffect(() => {
+    if (!ready) return;
     supabase.from("shares").select("*").eq("id", id).maybeSingle().then(async ({ data }) => {
       setShare(data as Share | null);
       if (!data) return;
       const { data: ps } = await supabase.from("photos").select("*").in("id", (data as Share).photo_ids);
       setPhotos(((data as Share).photo_ids.map((pid) => (ps as Photo[] | null)?.find((p) => p.id === pid)).filter(Boolean) as Photo[]));
     });
-  }, [id]);
+  }, [id, ready, userId]);
   const mainStopId = useMemo(() => {
     const c: Record<number, number> = {};
     photos.forEach((p) => p.stop_id && (c[p.stop_id] = (c[p.stop_id] ?? 0) + 1));
@@ -38,7 +41,10 @@ export default function TicketPage({ params }: { params: Promise<{ id: string }>
         <span className="font-mono text-[10px] text-muted">{EVENT_NAME}</span>
       </header>
       {share === undefined ? <p className="mt-16 text-center text-muted">Loading ticket…</p> : share === null ? (
-        <div className="mt-10"><QuietPlatform label="Ticket expired" title="this train has left" /></div>
+        <div className="mt-10 text-center">
+          <QuietPlatform label={userId ? "Ticket expired" : "Private ticket"} title={userId ? "this train has left" : "riders only"} />
+          {!userId && <Link href="/signin" className="btn-cream mt-6">Sign in to open it</Link>}
+        </div>
       ) : (
         <>
           <div className="mx-auto mt-8 max-w-md">

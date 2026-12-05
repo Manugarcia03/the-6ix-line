@@ -10,6 +10,7 @@ import { SOCIAL_RATIOS, RatioId, APP_NAME } from "@/lib/config";
 import { cropToRatio, downloadBlob, extFor, loadImage, OutFormat, formatBytes } from "@/lib/image";
 import { useLines, useStops } from "@/lib/useData";
 import TicketCard from "@/components/TicketCard";
+import { useAuth } from "@/lib/auth";
 
 const PRESETS: { label: string; ratio: RatioId }[] = [
   { label: "Instagram post", ratio: "4:5" }, { label: "Story", ratio: "9:16" }, { label: "Reel cover", ratio: "9:16" },
@@ -43,6 +44,8 @@ function TransferInner() {
   const params = useSearchParams();
   const stops = useStops();
   const lines = useLines();
+  const { userId, profile } = useAuth();
+  const [visibility, setVisibility] = useState<"public" | "hackers" | "team">("public");
   const [ids, setIds] = useState<string[]>(() => (params.get("ids") ?? "").split(",").filter(Boolean));
   const [photos, setPhotos] = useState<Photo[]>([]);
   const [recent, setRecent] = useState<Photo[]>([]);
@@ -145,9 +148,11 @@ function TransferInner() {
 
   const ensureShare = async () => {
     if (share) return share;
+    if (visibility !== "public" && !userId) { setToast("Sign in to share privately"); return null; }
+    if (visibility === "team" && !profile.line) { setToast("Pick your team line on Profile first"); return null; }
     setBusy("link");
     const expires_at = expiry === "never" ? null : new Date(Date.now() + (expiry === "24h" ? 864e5 : 7 * 864e5)).toISOString();
-    const { data, error } = await supabase.from("shares").insert({ photo_ids: photos.map((p) => p.id), ratio, format: extFor(outType), note: ticketTitle, expires_at }).select("id").single();
+    const { data, error } = await supabase.from("shares").insert({ photo_ids: photos.map((p) => p.id), ratio, format: extFor(outType), note: ticketTitle, expires_at, visibility, line: visibility === "team" ? profile.line || null : null }).select("id").single();
     setBusy("");
     if (error || !data) { setToast(error?.message ?? "Could not create link"); return null; }
     const url = `${window.location.origin}/t/${data.id}`;
@@ -293,6 +298,13 @@ function TransferInner() {
           <div className="flex items-center justify-between gap-3">
             <div><p className="text-sm font-medium">Add ticket frame</p><p className="text-xs text-muted">Wraps each photo in your line color</p></div>
             <Toggle on={frame} onChange={setFrame} />
+          </div>
+          <div>
+            <p className="label mb-2">Who can open it</p>
+            <Seg value={visibility} onChange={(v) => { setVisibility(v); setShare(null); }}
+              options={[{ id: "public", label: "Public" }, { id: "hackers", label: "Signed-in riders" }, { id: "team", label: profile.line ? `Line ${profile.line}` : "My team" }]} />
+            {visibility !== "public" && !userId && <p className="mt-1.5 text-[11px] text-signal"><Link href="/signin" className="underline">Sign in</Link> to share privately.</p>}
+            {visibility === "team" && userId && !profile.line && <p className="mt-1.5 text-[11px] text-signal">Pick your team line on <Link href="/profile" className="underline">Profile</Link> first.</p>}
           </div>
           <div className="flex items-center justify-between gap-3 text-sm">
             <span>Link expires</span>

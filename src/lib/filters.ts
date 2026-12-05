@@ -39,11 +39,11 @@ export function fitsRatio(p: Photo, r: string) {
   return Math.min(a, t) / Math.max(a, t) >= 0.8;
 }
 
-export function clientFilter(photos: Photo[], f: Filters, me: string) {
+export function clientFilter(photos: Photo[], f: Filters, me: { userId: string | null; name: string }) {
   return photos.filter((p) => {
     if (f.times.length && !f.times.includes(timeOfDay(p.taken_at ?? p.created_at))) return false;
     if (f.ratios.length && !f.ratios.some((r) => fitsRatio(p, r))) return false;
-    if (f.mine && (!me || p.uploader_name !== me)) return false;
+    if (f.mine && !(me.userId ? p.owner_id === me.userId : me.name && p.uploader_name === me.name)) return false;
     if (f.needsTags && p.tags.length > 0) return false;
     return true;
   });

@@ -6,6 +6,7 @@ import { Search, SlidersHorizontal, Star, X, CheckSquare, ArrowLeftRight, Upload
 import { supabase, publicUrl } from "@/lib/supabase";
 import type { Photo } from "@/lib/types";
 import { useLines, useProfile, useStops } from "@/lib/useData";
+import { useAuth } from "@/lib/auth";
 import { EMPTY_FILTERS, Filters, clientFilter, countActive, toTsQuery } from "@/lib/filters";
 import FilterSheet from "@/components/FilterSheet";
 import LineTimeline from "@/components/LineTimeline";
@@ -24,6 +25,7 @@ function MapInner() {
   const stops = useStops();
   const lines = useLines();
   const [profile] = useProfile();
+  const { userId } = useAuth();
   const [q, setQ] = useState(params.get("q") ?? "");
   const [query, setQuery] = useState(params.get("q") ?? "");
   const [f, setF] = useState<Filters>(EMPTY_FILTERS);
@@ -58,7 +60,7 @@ function MapInner() {
     return () => { cancelled = true; };
   }, [query, f]);
 
-  const photos = useMemo(() => clientFilter(raw, f, profile.name), [raw, f, profile.name]);
+  const photos = useMemo(() => clientFilter(raw, f, { userId, name: profile.name }), [raw, f, userId, profile.name]);
   const counts = useMemo(() => {
     const c: Record<number, number> = {};
     all.forEach((p) => { if (p.stop_id) c[p.stop_id] = (c[p.stop_id] ?? 0) + 1; });

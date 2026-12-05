@@ -4,6 +4,7 @@ import { usePathname } from "next/navigation";
 import { Map, Upload, ArrowLeftRight, UserRound } from "lucide-react";
 import Logo from "./Logo";
 import { useLines } from "@/lib/useData";
+import { useAuth } from "@/lib/auth";
 
 const NAV = [
   { href: "/", label: "Map", icon: Map },
@@ -15,7 +16,8 @@ const NAV = [
 export default function Shell({ children }: { children: React.ReactNode }) {
   const path = usePathname();
   const lines = useLines();
-  if (path.startsWith("/t/")) return <>{children}</>;
+  const { userId, profile } = useAuth();
+  if (path.startsWith("/t/") || path.startsWith("/signin")) return <>{children}</>;
   const active = (h: string) => (h === "/" ? path === "/" : path.startsWith(h));
   return (
     <div className="flex min-h-dvh">
@@ -40,10 +42,19 @@ export default function Shell({ children }: { children: React.ReactNode }) {
             ))}
           </ul>
         </div>
-        <Link href="/board" className="card mt-auto block p-3 text-xs hover:border-muted">
-          <p className="flex items-center gap-2"><span className="h-2 w-2 rounded-full bg-sun" /> Ready to board</p>
-          <p className="mt-1 text-muted">Drop your photos from the weekend</p>
-        </Link>
+        {userId ? (
+          <Link href="/profile" className="card mt-auto flex items-center gap-2.5 p-3 text-xs hover:border-muted">
+            <span className="grid h-8 w-8 place-items-center rounded-full font-display text-sm font-bold text-ink" style={{ background: lines.find((l) => l.letter === profile.line)?.color ?? "var(--color-cream)" }}>
+              {(profile.name || "?")[0]?.toUpperCase()}
+            </span>
+            <span className="min-w-0"><span className="block truncate text-sm text-cream">{profile.name || "Rider"}</span><span className="text-muted">{profile.line ? `Line ${profile.line}` : "Pick your line"}</span></span>
+          </Link>
+        ) : (
+          <Link href="/signin" className="card mt-auto block p-3 text-xs hover:border-muted">
+            <p className="flex items-center gap-2"><span className="h-2 w-2 rounded-full bg-sun" /> Riding as guest</p>
+            <p className="mt-1 text-muted">Sign in to keep your uploads and share with your team</p>
+          </Link>
+        )}
       </aside>
       <main className="min-w-0 flex-1 pb-24 md:pb-0">{children}</main>
       <nav className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-4 border-t border-hair bg-ink/95 px-2 pb-[max(env(safe-area-inset-bottom),8px)] pt-2 backdrop-blur md:hidden">

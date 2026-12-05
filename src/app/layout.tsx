@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Inter, Space_Grotesk, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import Shell from "@/components/Shell";
+import { AuthProvider } from "@/lib/auth";
 import { APP_NAME, APP_TAGLINE } from "@/lib/config";
 
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
@@ -15,7 +16,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={`${inter.variable} ${grotesk.variable} ${mono.variable}`}>
       <body className="min-h-dvh font-sans">
-        <Shell>{children}</Shell>
+        <AuthProvider><Shell>{children}</Shell></AuthProvider>
       </body>
     </html>
   );
