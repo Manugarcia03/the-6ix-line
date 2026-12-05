@@ -41,7 +41,7 @@ export default function SignInPage() {
     <div className="grid min-h-dvh lg:grid-cols-2">
       <div className="relative hidden overflow-hidden bg-ink lg:block">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/brand/ticket.webp" alt="Line6ix ticket" className="absolute left-1/2 top-[42%] w-[78%] max-w-[560px] -translate-x-1/2 -translate-y-1/2 rotate-[-6deg]" />
+        <img src="/brand/ticket-olive.webp" alt="Line6ix ticket" className="absolute left-1/2 top-[42%] w-[78%] max-w-[560px] -translate-x-1/2 -translate-y-1/2 rotate-[-6deg]" />
         <div className="absolute left-12 top-12"><Logo /></div>
         <div className="absolute bottom-12 left-12 max-w-sm">
           <p className="font-display text-4xl font-semibold leading-tight">{APP_TAGLINE}</p>
