@@ -95,7 +95,7 @@ export default function Splash() {
                 })()}
               </div>
               {isCenter && (
-                <span aria-hidden className="p6-anim pointer-events-none absolute -top-[9px] left-1/2 z-[1] h-3 w-20 -translate-x-1/2 rounded-[50%] bg-cream/30 blur-[3px] md:w-24" style={{ animation: "p6-fade 500ms ease-out 1750ms both" }} />
+                <span aria-hidden className="p6-anim pointer-events-none absolute -top-[9px] left-1/2 z-[1] h-3 w-20 -translate-x-1/2 rounded-[50%] bg-cream/30 blur-[0.5px] md:w-24" style={{ animation: "p6-fade 500ms ease-out 1750ms both" }} />
               )}
               {isCenter && (
                 <span className="p6-anim pointer-events-none absolute -top-[86px] left-1/2 -ml-11 block md:-top-[108px] md:-ml-14" style={{ animation: `p6-fly 1000ms cubic-bezier(.33,.0,.25,1) 800ms both`, willChange: "transform" }}>
