@@ -259,7 +259,9 @@ function TransferInner() {
           </div>
         </div>
 
-        <aside className="card h-fit space-y-5 p-5 lg:sticky lg:top-6">
+        <aside className="card h-fit space-y-5 overflow-hidden p-5 lg:sticky lg:top-6">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/brand/ribbon.webp" alt="" aria-hidden className="-mx-5 -mt-5 mb-1 h-12 w-[calc(100%+2.5rem)] object-cover object-[0%_70%]" />
           <h2 className="font-display text-xl font-semibold">Format &amp; share</h2>
           <div>
             <p className="label mb-2">Format for</p>

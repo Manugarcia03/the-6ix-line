@@ -40,12 +40,8 @@ export default function SignInPage() {
   return (
     <div className="grid min-h-dvh lg:grid-cols-2">
       <div className="relative hidden overflow-hidden bg-ink lg:block">
-        <div className="absolute left-[-10%] top-[30%] h-6 w-[80%] rounded-full bg-signal" />
-        <div className="absolute left-[-10%] top-[36%] h-6 w-[70%] rounded-full bg-sun" />
-        <div className="absolute right-[18%] top-[20%] h-[60%] w-6 rounded-full bg-cobalt" />
-        <div className="absolute top-[62%] left-[-10%] h-6 w-[55%] rounded-full bg-pink" />
-        <div className="absolute bottom-[24%] right-[-5%] h-6 w-[45%] rounded-full bg-go" />
-        {[["30%", "32%"], ["52%", "38%"], ["79%", "45%"]].map(([l, t]) => <span key={l} className="absolute h-7 w-7 -translate-y-1/2 rounded-full border-[5px] border-ink bg-cream" style={{ left: l, top: t }} />)}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/brand/ticket.webp" alt="Line6ix ticket" className="absolute left-1/2 top-[42%] w-[78%] max-w-[560px] -translate-x-1/2 -translate-y-1/2 rotate-[-6deg]" />
         <div className="absolute left-12 top-12"><Logo /></div>
         <div className="absolute bottom-12 left-12 max-w-sm">
           <p className="font-display text-4xl font-semibold leading-tight">{APP_TAGLINE}</p>

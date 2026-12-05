@@ -152,8 +152,12 @@ export default function BoardPage() {
           )}
 
           {(busy || done > 0) && (
-            <div className="card p-5">
-              <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <div className="card relative p-5">
+              {!busy && done > 0 && pending === 0 && (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src="/brand/ticket.webp" alt="Your Line6ix ticket" className="pointer-events-none mx-auto mb-4 w-full max-w-[320px] rotate-[-4deg] sm:absolute sm:-top-10 sm:right-4 sm:mb-0 sm:w-40 sm:rotate-[8deg]" />
+              )}
+              <div className="flex flex-wrap items-baseline justify-between gap-2 sm:pr-40">
                 <p className="font-display font-semibold">{busy ? "Boarding now" : "Arrived"} · {done} of {items.length} boarded</p>
                 <p className="font-mono text-[11px] uppercase tracking-widest text-sunink">Next stop: {nextStop ? `${nextStop.name} album` : "The Map"}</p>
               </div>

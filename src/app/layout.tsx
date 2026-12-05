@@ -8,7 +8,7 @@ import { APP_NAME, APP_TAGLINE } from "@/lib/config";
 const outfit = Outfit({ variable: "--font-outfit", subsets: ["latin"], weight: ["400", "500", "600"] });
 const mono = JetBrains_Mono({ variable: "--font-jbmono", subsets: ["latin"] });
 
-export const metadata: Metadata = { title: APP_NAME, description: APP_TAGLINE };
+export const metadata: Metadata = { metadataBase: new URL("https://the-6ix-line.vercel.app"), title: APP_NAME, description: APP_TAGLINE, openGraph: { title: APP_NAME, description: APP_TAGLINE, images: ["/og.png"] }, twitter: { card: "summary_large_image", images: ["/og.png"] } };
 export const viewport: Viewport = { themeColor: "#e7e7e7", width: "device-width", initialScale: 1 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
