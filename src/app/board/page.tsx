@@ -166,7 +166,7 @@ export default function BoardPage() {
                 <span className="absolute top-1/2 h-5 w-5 -translate-x-1/2 -translate-y-1/2 rounded-full border-[3px] border-sun bg-ink transition-all" style={{ left: `${boardedPct * 100}%` }} />
               </div>
               <p className="mt-4 text-xs text-muted">{busy ? "Keep this tab open while photos board. Failed ones can be retried." : `${formatBytes(outBytes)} boarded. They're on the Map now.`}</p>
-              {!busy && done > 0 && pending === 0 && <Link href="/" className="btn-cream mt-4"><Ticket size={15} /> See them on the Map</Link>}
+              {!busy && done > 0 && pending === 0 && <Link href="/map" className="btn-cream mt-4"><Ticket size={15} /> See them on the Map</Link>}
             </div>
           )}
         </div>

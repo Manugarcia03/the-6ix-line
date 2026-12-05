@@ -73,7 +73,7 @@ export default function SignInPage() {
           </form>
           <button onClick={magic} disabled={busy} className="btn-ghost mt-2 w-full !py-3"><Mail size={15} /> Email me a sign-in link instead</button>
           {msg && <p className={`mt-4 rounded-xl px-4 py-3 text-sm ${msg.ok ? "bg-go/15 text-go" : "bg-signal/15 text-signal"}`}>{msg.text}</p>}
-          <Link href="/" className="mt-6 block text-center text-sm text-muted underline">Continue as guest</Link>
+          <Link href="/map" className="mt-6 block text-center text-sm text-muted underline">Continue as guest</Link>
         </div>
       </div>
     </div>

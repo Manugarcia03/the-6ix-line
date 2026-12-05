@@ -1,28 +1,24 @@
 @import "tailwindcss";
 
 @theme {
-  /* Design tokens: The 6ix Line, Swiss / transit archive (light) */
-  --color-ink: #e7e7e7;        /* page background */
-  --color-surface: #fafafa;    /* cards */
-  --color-raised: #cdcdcd;     /* secondary surface */
-  --color-hair: #d2d2d2;       /* hairline borders */
-  --color-cream: #101010;      /* primary text + solid black buttons */
-  --color-muted: #666666;      /* secondary text */
-  --color-signal: #f63735;     /* red */
-  --color-sun: #f87032;        /* orange: selection, progress */
-  --color-cobalt: #7454ee;     /* violet: applied filters */
-  --color-sky: #39aee8;
-  --color-sunink: #b8461a;     /* orange for small text (AA on light) */
-  --color-go: #388c29;         /* green */
-  --color-pink: #da3286;
+  /* Design tokens: The 6ix Line v3 Warm (from the ticket art) */
+  --color-ink: #f2efea;        /* paper: page background */
+  --color-surface: #fbfaf7;    /* cards, sidebar */
+  --color-raised: #e6e2da;     /* inputs, chips, secondary surface */
+  --color-hair: #ddd8ce;       /* hairlines */
+  --color-cream: #141414;      /* ink: text + solid primary buttons */
+  --color-muted: #6f6e6a;      /* secondary text */
+  --color-sun: #7d9b3c;        /* olive: main accent, selection, progress */
+  --color-sunink: #5b7426;     /* olive for small text (AA) */
+  --color-cobalt: #7d9b3c;     /* applied filters (olive) */
+  --color-sky: #4aa8e8;
+  --color-violet: #6e4fd8;
+  --color-signal: #ee6a55;     /* coral */
+  --color-orange: #f07a2b;
+  --color-mustard: #d6ad55;
+  --color-go: #5b7426;
+  --color-pink: #e86fa0;
   --color-warm: #f4e5ba;
-  /* illustration palette */
-  --color-olive: #607735;
-  --color-slate: #50495e;
-  --color-coral: #f17d6b;
-  --color-dusty: #779db7;
-  --color-ochre: #d6ad55;
-  --color-mauve: #c58bae;
   --font-sans: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jbmono), ui-monospace, monospace;
@@ -36,7 +32,7 @@ body { -webkit-font-smoothing: antialiased; }
 
 @utility chip {
   @apply inline-flex items-center gap-1.5 whitespace-nowrap rounded-md border border-hair bg-surface px-3 py-1.5 text-xs text-cream transition hover:border-muted;
-  &[data-on="true"] { @apply border-cream bg-cream text-surface; }
+  &[data-on="true"] { @apply border-sun bg-sun text-white; }
 }
 @utility btn {
   @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition disabled:opacity-40;
@@ -44,5 +40,5 @@ body { -webkit-font-smoothing: antialiased; }
 @utility btn-cream { @apply btn bg-cream text-surface hover:bg-black; }
 @utility btn-ghost { @apply btn border border-hair text-cream hover:border-muted; }
 @utility btn-red { @apply btn bg-signal text-white hover:brightness-110; }
-@utility card { @apply rounded-xl bg-surface; }
+@utility card { @apply rounded-2xl border border-hair bg-surface; }
 @utility label { @apply font-mono text-[11px] uppercase tracking-[0.12em] text-muted; }

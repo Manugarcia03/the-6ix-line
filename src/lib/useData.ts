@@ -5,8 +5,8 @@ import type { Line, Stop } from "./types";
 import { useAuth } from "./auth";
 
 // Palette lives in code (design tokens), DB colors are fallbacks.
-const STOP_COLORS: Record<string, string> = { opening: "#F63735", workshops: "#39AEE8", hacking: "#7454EE", meals: "#388C29", demos: "#DA3286", closing: "#101010" };
-const LINE_COLORS: Record<string, string> = { A: "#F63735", B: "#39AEE8", C: "#388C29", D: "#F87032", E: "#DA3286" };
+const STOP_COLORS: Record<string, string> = { opening: "#4AA8E8", workshops: "#D6AD55", hacking: "#7D9B3C", meals: "#F07A2B", demos: "#6E4FD8", closing: "#EE6A55" };
+const LINE_COLORS: Record<string, string> = { A: "#4AA8E8", B: "#6E4FD8", C: "#7D9B3C", D: "#EE6A55", E: "#D6AD55" };
 
 let stopsCache: Stop[] | null = null;
 let linesCache: Line[] | null = null;

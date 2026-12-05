@@ -208,7 +208,7 @@ function TransferInner() {
       )}
       <div className="flex items-start justify-between gap-4">
         <div className="flex items-start gap-2">
-          <Link href="/" className="mt-1.5 md:hidden"><ChevronLeft size={22} /></Link>
+          <Link href="/map" className="mt-1.5 md:hidden"><ChevronLeft size={22} /></Link>
           <div>
             <h1 className="font-display text-5xl font-semibold leading-none tracking-[-0.04em] md:text-7xl">Transfer</h1>
             <p className="mt-1 font-mono text-[11px] uppercase tracking-[0.14em] text-muted">
@@ -249,7 +249,7 @@ function TransferInner() {
                 <img src={publicUrl(p.thumb_path ?? p.storage_path)} alt="" className="h-full w-full object-cover" />
               </button>
             ))}
-            <Link href="/" className="grid h-16 w-20 shrink-0 place-items-center rounded-lg bg-surface text-xs text-muted hover:text-cream md:h-20 md:w-24">+ Add</Link>
+            <Link href="/map" className="grid h-16 w-20 shrink-0 place-items-center rounded-lg bg-surface text-xs text-muted hover:text-cream md:h-20 md:w-24">+ Add</Link>
           </div>
 
           <div className="mt-5 hidden md:block">

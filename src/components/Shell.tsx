@@ -7,7 +7,7 @@ import { useLines } from "@/lib/useData";
 import { useAuth } from "@/lib/auth";
 
 const NAV = [
-  { href: "/", label: "Map", icon: Map },
+  { href: "/map", label: "Map", icon: Map },
   { href: "/board", label: "Board", icon: Upload },
   { href: "/transfer", label: "Transfer", icon: ArrowLeftRight },
   { href: "/profile", label: "Profile", icon: UserRound },
@@ -17,11 +17,11 @@ export default function Shell({ children }: { children: React.ReactNode }) {
   const path = usePathname();
   const lines = useLines();
   const { userId, profile } = useAuth();
-  if (path.startsWith("/t/") || path.startsWith("/signin")) return <>{children}</>;
-  const active = (h: string) => (h === "/" ? path === "/" : path.startsWith(h));
+  if (path === "/" || path.startsWith("/t/") || path.startsWith("/signin")) return <>{children}</>;
+  const active = (h: string) => path.startsWith(h);
   return (
     <div className="flex min-h-dvh">
-      <aside className="sticky top-0 hidden h-dvh w-56 shrink-0 flex-col border-r border-hair bg-ink p-4 md:flex">
+      <aside className="sticky top-0 hidden h-dvh w-56 shrink-0 flex-col border-r border-hair bg-surface p-4 md:flex">
         <Link href="/" className="mb-6 px-2"><Logo /></Link>
         <nav className="flex flex-col gap-1">
           {NAV.map(({ href, label, icon: Icon }) => (
@@ -57,10 +57,10 @@ export default function Shell({ children }: { children: React.ReactNode }) {
         )}
       </aside>
       <main className="min-w-0 flex-1 pb-24 md:pb-0">{children}</main>
-      <nav className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-4 border-t border-hair bg-ink/95 px-2 pb-[max(env(safe-area-inset-bottom),8px)] pt-2 backdrop-blur md:hidden">
+      <nav className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-4 border-t border-hair bg-surface/95 px-2 pb-[max(env(safe-area-inset-bottom),8px)] pt-2 backdrop-blur md:hidden">
         {NAV.map(({ href, label, icon: Icon }) => (
           <Link key={href} href={href} className="flex flex-col items-center gap-1 text-[11px]">
-            <span className={`grid h-8 w-12 place-items-center rounded-xl ${active(href) ? "bg-cream text-surface" : "text-muted"}`}><Icon size={18} /></span>
+            <span className={`grid h-8 w-12 place-items-center rounded-xl ${active(href) ? "bg-sun text-white" : "text-muted"}`}><Icon size={18} /></span>
             <span className={active(href) ? "text-cream" : "text-muted"}>{label}</span>
           </Link>
         ))}

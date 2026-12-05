@@ -1,205 +1,84 @@
 "use client";
-import { Suspense, useCallback, useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
-import { useRouter, useSearchParams } from "next/navigation";
-import { Search, SlidersHorizontal, Star, X, CheckSquare, ArrowLeftRight, Upload } from "lucide-react";
 import { supabase, publicUrl } from "@/lib/supabase";
 import type { Photo } from "@/lib/types";
-import { useLines, useProfile, useStops } from "@/lib/useData";
-import { useAuth } from "@/lib/auth";
-import { EMPTY_FILTERS, Filters, clientFilter, countActive, toTsQuery } from "@/lib/filters";
-import FilterSheet from "@/components/FilterSheet";
-import LineTimeline from "@/components/LineTimeline";
-import PhotoViewer from "@/components/PhotoViewer";
+import { useLines } from "@/lib/useData";
 import Logo from "@/components/Logo";
-import QuietPlatform from "@/components/QuietPlatform";
+import Pigeon from "@/components/Pigeon";
 import { EVENT_NAME } from "@/lib/config";
 
-export default function MapPage() {
-  return <Suspense><MapInner /></Suspense>;
-}
+const ROUTE = ["#EE6A55", "#F07A2B", "#7D9B3C", "#4AA8E8", "#6E4FD8", "#D6AD55", "#7D9B3C"];
+// fan layout: x offset (%), height (px at md), rotation, order from center
+const FAN = [
+  { x: -3, h: 0.42, r: -4 }, { x: 12, h: 0.56, r: -2 }, { x: 26, h: 0.7, r: -1 }, { x: 50, h: 0.86, r: 0 },
+  { x: 74, h: 0.7, r: 1 }, { x: 88, h: 0.56, r: 2 }, { x: 103, h: 0.42, r: 4 },
+];
+const ORDER = [3, 2, 4, 1, 5, 0, 6];
 
-function MapInner() {
-  const router = useRouter();
-  const params = useSearchParams();
-  const stops = useStops();
+export default function Splash() {
   const lines = useLines();
-  const [profile] = useProfile();
-  const { userId } = useAuth();
-  const [q, setQ] = useState(params.get("q") ?? "");
-  const [query, setQuery] = useState(params.get("q") ?? "");
-  const [f, setF] = useState<Filters>(EMPTY_FILTERS);
-  const [raw, setRaw] = useState<Photo[]>([]);
-  const [all, setAll] = useState<Pick<Photo, "stop_id" | "tags" | "format">[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [sheet, setSheet] = useState(false);
-  const [selecting, setSelecting] = useState(false);
-  const [sel, setSel] = useState<string[]>([]);
-  const [open, setOpen] = useState<Photo | null>(null);
-
-  useEffect(() => { const t = setTimeout(() => setQuery(q), 250); return () => clearTimeout(t); }, [q]);
-
-  const loadAll = useCallback(() => {
-    supabase.from("photos").select("stop_id,tags,format").limit(5000).then(({ data }) => setAll((data as typeof all) ?? []));
-  }, []);
-  useEffect(loadAll, [loadAll]);
-
+  const [photos, setPhotos] = useState<Photo[]>([]);
+  const [count, setCount] = useState<number | null>(null);
   useEffect(() => {
-    let cancelled = false;
-    setLoading(true);
-    let req = supabase.from("photos").select("*").limit(500);
-    const ts = toTsQuery(query);
-    if (ts) req = req.textSearch("search", ts, { config: "simple" });
-    if (f.stops.length) req = req.in("stop_id", f.stops);
-    if (f.lines.length) req = req.in("route", f.lines);
-    if (f.shapes.length) req = req.in("orientation", f.shapes);
-    if (f.formats.length) req = req.in("format", f.formats);
-    if (f.tags.length) req = req.contains("tags", f.tags);
-    req = f.sort === "liked" ? req.order("liked", { ascending: false }) : req.order("created_at", { ascending: f.sort === "oldest" });
-    req.then(({ data }) => { if (!cancelled) { setRaw((data as Photo[]) ?? []); setLoading(false); } });
-    return () => { cancelled = true; };
-  }, [query, f]);
-
-  const photos = useMemo(() => clientFilter(raw, f, { userId, name: profile.name }), [raw, f, userId, profile.name]);
-  const counts = useMemo(() => {
-    const c: Record<number, number> = {};
-    all.forEach((p) => { if (p.stop_id) c[p.stop_id] = (c[p.stop_id] ?? 0) + 1; });
-    return c;
-  }, [all]);
-  const tagCounts = useMemo(() => {
-    const c: Record<string, number> = {};
-    all.forEach((p) => p.tags.forEach((t) => (c[t] = (c[t] ?? 0) + 1)));
-    return Object.entries(c).sort((a, b) => b[1] - a[1]);
-  }, [all]);
-  const formatCounts = useMemo(() => {
-    const c: Record<string, number> = {};
-    all.forEach((p) => { if (p.format) c[p.format] = (c[p.format] ?? 0) + 1; });
-    return c;
-  }, [all]);
-
-  const groups = useMemo(() => {
-    if (f.sort !== "newest" && f.sort !== "oldest") return [{ key: "all", title: "Most liked", color: "#F2B705", items: photos }];
-    const order = [...stops].sort((a, b) => a.position - b.position);
-    if (f.sort === "newest") order.reverse();
-    const out = order.map((s) => ({ key: String(s.id), title: s.name, color: s.color, items: photos.filter((p) => p.stop_id === s.id) }));
-    out.push({ key: "none", title: "Unsorted", color: "#A39789", items: photos.filter((p) => !p.stop_id || !stops.some((s) => s.id === p.stop_id)) });
-    return out.filter((g) => g.items.length);
-  }, [photos, stops, f.sort]);
-
-  const applied: { label: string; clear: () => void }[] = [
-    ...f.stops.map((id) => ({ label: stops.find((s) => s.id === id)?.name ?? "Stop", clear: () => setF({ ...f, stops: f.stops.filter((x) => x !== id) }) })),
-    ...f.lines.map((l) => ({ label: `Line ${l}`, clear: () => setF({ ...f, lines: f.lines.filter((x) => x !== l) }) })),
-    ...f.tags.map((t) => ({ label: t, clear: () => setF({ ...f, tags: f.tags.filter((x) => x !== t) }) })),
-    ...f.shapes.map((s) => ({ label: s, clear: () => setF({ ...f, shapes: f.shapes.filter((x) => x !== s) }) })),
-    ...f.ratios.map((r) => ({ label: `Fits ${r}`, clear: () => setF({ ...f, ratios: f.ratios.filter((x) => x !== r) }) })),
-    ...f.formats.map((r) => ({ label: r.toUpperCase(), clear: () => setF({ ...f, formats: f.formats.filter((x) => x !== r) }) })),
-    ...f.times.map((r) => ({ label: r === "late" ? "Late night" : r, clear: () => setF({ ...f, times: f.times.filter((x) => x !== r) }) })),
-    ...(f.mine ? [{ label: "Mine", clear: () => setF({ ...f, mine: false }) }] : []),
-    ...(f.needsTags ? [{ label: "Needs tags", clear: () => setF({ ...f, needsTags: false }) }] : []),
-  ];
-  const nFilters = countActive(f);
-  const toggleSel = (id: string) => setSel((s) => (s.includes(id) ? s.filter((x) => x !== id) : [...s, id]));
-
+    supabase.from("photos").select("*", { count: "exact" }).order("liked", { ascending: false }).order("created_at", { ascending: false }).limit(7)
+      .then(({ data, count }) => { setPhotos((data as Photo[]) ?? []); setCount(count ?? 0); });
+  }, []);
+  // put best photo in the center card
+  const slot = (i: number) => photos[ORDER.indexOf(i)];
   return (
-    <div className="mx-auto max-w-6xl px-4 pb-10 pt-4 md:px-8 md:pt-8">
-      <div className="mb-4 flex items-center justify-between md:hidden">
-        <Logo small />
-        <span className="font-mono text-[10px] text-muted">{EVENT_NAME}</span>
-      </div>
-      <div className="flex items-end justify-between gap-4">
-        <div>
-          <h1 className="font-display text-5xl font-semibold leading-none tracking-[-0.04em] md:text-7xl">The Map</h1>
-          <p className="mt-1 text-sm text-muted">{all.length} photos · showing {photos.length}</p>
+    <div className="relative flex min-h-dvh flex-col overflow-hidden">
+      <style>{`
+        @keyframes p6-rise { from { transform: translate(-50%, 120%) rotate(var(--r)); opacity: 0 } to { transform: translate(-50%, 0) rotate(var(--r)); opacity: 1 } }
+        @keyframes p6-land { 0% { transform: translate(260px, -220px) rotate(-14deg); opacity: 0 } 60% { opacity: 1 } 85% { transform: translate(0, -8px) rotate(4deg) } 100% { transform: translate(0, 0) rotate(0) } }
+        @keyframes p6-bob { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-3px) } }
+        @media (prefers-reduced-motion: reduce) { .p6-anim { animation: none !important; opacity: 1 !important } }
+      `}</style>
+      <header className="relative z-10 flex flex-col items-center px-6 pt-10 text-center md:pt-14">
+        <Logo />
+        <p className="mt-3 font-mono text-[11px] uppercase tracking-[0.14em] text-muted">
+          {EVENT_NAME}{count !== null ? ` · ${count.toLocaleString()} photos` : ""} · {lines.length || 5} lines
+        </p>
+        <h1 className="mt-6 font-display text-5xl font-semibold leading-[0.95] tracking-[-0.04em] sm:text-6xl md:text-8xl">
+          Every moment,<br />one stop at a time.
+        </h1>
+        <p className="mt-5 max-w-lg text-base text-muted md:text-lg">The shared photo line for {EVENT_NAME.replace(/ \d{4}$/, "")}. Board your shots, ride back through the weekend.</p>
+        <div className="mt-7 flex flex-wrap justify-center gap-3">
+          <Link href="/board" className="btn-cream !px-6 !py-3">Board your photos</Link>
+          <Link href="/map" className="btn-ghost !px-6 !py-3">Explore the map</Link>
         </div>
-        <div className="flex gap-2">
-          <button onClick={() => { setSelecting(!selecting); setSel([]); }} className="btn-ghost !px-3" aria-pressed={selecting}>
-            <CheckSquare size={15} /><span className="hidden sm:inline">{selecting ? "Cancel" : "Select"}</span>
-          </button>
-          <Link href="/board" className="btn-cream hidden md:inline-flex"><Upload size={15} /> Board photos</Link>
-        </div>
-      </div>
+      </header>
 
-      <label className="mt-5 flex items-center gap-2 rounded-lg bg-surface px-4 py-3 focus-within:border-muted">
-        <Search size={16} className="text-muted" />
-        <input value={q} onChange={(e) => setQ(e.target.value)} placeholder='Search photos, people, places… try "demo stage" or "pizza"'
-          className="w-full bg-transparent text-sm outline-none placeholder:text-muted" />
-        {q && <button onClick={() => setQ("")}><X size={14} /></button>}
-      </label>
-
-      <div className="no-scrollbar -mx-4 mt-3 flex gap-2 overflow-x-auto px-4 md:mx-0 md:px-0">
-        <button className="chip" onClick={() => setSheet(true)} data-on={nFilters > 0}>
-          <SlidersHorizontal size={12} /> Filters {nFilters > 0 && <span className="grid h-4 min-w-4 place-items-center rounded-full bg-sun px-1 text-[10px] text-white">{nFilters}</span>}
-        </button>
-        <button className="chip" data-on={f.sort === "liked"} onClick={() => setF({ ...f, sort: f.sort === "liked" ? "newest" : "liked" })}><Star size={12} /> Top moments</button>
-        <button className="chip" data-on={f.mine} onClick={() => setF({ ...f, mine: !f.mine })}>Uploaded by me</button>
-        {profile.line && <button className="chip" data-on={f.lines.includes(profile.line)} onClick={() => setF({ ...f, lines: f.lines.includes(profile.line) ? f.lines.filter((l) => l !== profile.line) : [...f.lines, profile.line] })}>My team</button>}
-        {tagCounts.slice(0, 5).map(([t]) => (
-          <button key={t} className="chip" data-on={f.tags.includes(t)} onClick={() => setF({ ...f, tags: f.tags.includes(t) ? f.tags.filter((x) => x !== t) : [...f.tags, t] })}>{t}</button>
-        ))}
-      </div>
-
-      {applied.length > 0 && (
-        <div className="mt-3 flex flex-wrap items-center gap-2">
-          <span className="label">Applied</span>
-          {applied.map((a) => (
-            <button key={a.label} onClick={a.clear} className="inline-flex items-center gap-1 rounded-md bg-cobalt px-2.5 py-1 text-[11px] capitalize text-white">{a.label} <X size={10} /></button>
-          ))}
-          <button onClick={() => setF(EMPTY_FILTERS)} className="text-[11px] underline">Clear all</button>
-        </div>
-      )}
-
-      <div className="mt-5">
-        <LineTimeline stops={stops.filter((s) => s.position < 99)} counts={counts} active={f.stops}
-          onPick={(id) => setF({ ...f, stops: f.stops.includes(id) ? f.stops.filter((x) => x !== id) : [id] })} />
-      </div>
-
-      {loading && raw.length === 0 ? (
-        <div className="mt-8 grid grid-cols-2 gap-2 md:grid-cols-4">{Array.from({ length: 8 }).map((_, i) => <div key={i} className="aspect-square animate-pulse rounded-xl bg-surface" />)}</div>
-      ) : photos.length === 0 ? (
-        <div className="mt-8 flex flex-col items-center gap-3 text-center">
-          <QuietPlatform title={all.length === 0 ? "your first photo" : "no matches here"} label={all.length === 0 ? "Next stop" : "Quiet platform"} />
-          <p className="mt-2 max-w-xs text-sm text-muted">{all.length === 0 ? "Board your first photos and they show up here, sorted by stop." : "Try fewer filters or another search."}</p>
-          {all.length === 0 ? <Link href="/board" className="btn-cream">Board photos</Link> : <button onClick={() => { setF(EMPTY_FILTERS); setQ(""); }} className="btn-ghost">Clear filters</button>}
-        </div>
-      ) : (
-        groups.map((g) => (
-          <section key={g.key} className="mt-7">
-            <h2 className="mb-3 flex items-baseline gap-2">
-              <span className="h-2.5 w-2.5 self-center rounded-full" style={{ background: g.color }} />
-              <span className="font-display text-lg font-semibold">{g.title}</span>
-              <span className="text-xs text-muted">{g.items.length} photos</span>
-            </h2>
-            <div className="columns-2 gap-2 sm:columns-3 lg:columns-4">
-              {g.items.map((p) => {
-                const on = sel.includes(p.id);
-                return (
-                  <button key={p.id} onClick={() => (selecting ? toggleSel(p.id) : setOpen(p))}
-                    className={`group relative mb-2 block w-full overflow-hidden rounded-xl bg-surface ${on ? "ring-2 ring-sun" : ""}`}
-                    style={{ aspectRatio: p.width && p.height ? `${p.width}/${p.height}` : "1" }}>
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={publicUrl(p.thumb_path ?? p.storage_path)} alt={p.title ?? p.tags.join(", ")} loading="lazy"
-                      className={`h-full w-full object-cover transition duration-300 group-hover:scale-[1.03] ${on ? "opacity-70" : ""}`} />
-                    {p.tags[0] && <span className="absolute bottom-2 left-2 rounded-md bg-surface/90 px-2 py-0.5 text-[10px] opacity-0 transition group-hover:opacity-100">{p.tags.slice(0, 2).join(" · ")}</span>}
-                    {selecting && <span className={`absolute right-2 top-2 grid h-6 w-6 place-items-center rounded-full border-2 text-xs ${on ? "border-sun bg-sun text-white" : "border-cream bg-ink/40"}`}>{on ? sel.indexOf(p.id) + 1 : ""}</span>}
-                  </button>
-                );
-              })}
+      <div className="relative mt-10 h-[340px] w-full flex-1 sm:h-[400px] md:mt-12 md:h-[460px]">
+        {FAN.map((f, i) => {
+          const p = slot(i);
+          const delay = ORDER.indexOf(i) * 90;
+          const isCenter = i === 3;
+          return (
+            <div key={i} className="p6-anim absolute bottom-0 w-[34%] max-w-[300px] overflow-visible rounded-t-2xl border-[7px] border-b-0 sm:w-[24%] md:w-[20%]"
+              style={{ left: `${f.x}%`, height: `${f.h * 100}%`, borderColor: ROUTE[i], background: ROUTE[i], zIndex: 10 - Math.abs(i - 3),
+                ["--r" as string]: `${f.r}deg`, animation: `p6-rise 700ms cubic-bezier(.2,.8,.2,1) ${delay}ms both`, transform: `translate(-50%,0) rotate(${f.r}deg)` }}>
+              <div className="relative h-full overflow-hidden rounded-t-lg bg-raised">
+                {p ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={publicUrl(p.thumb_path ?? p.storage_path)} alt={p.title ?? ""} className="h-full w-full object-cover" />
+                ) : (
+                  <div className="h-full w-full bg-[radial-gradient(circle,rgba(20,20,20,.18)_1.5px,transparent_1.6px)] [background-size:14px_14px]" />
+                )}
+                {p?.route && (
+                  <span className="absolute left-3 top-3 grid h-7 w-7 place-items-center rounded-full font-display text-xs font-semibold text-white ring-2 ring-white"
+                    style={{ background: lines.find((l) => l.letter === p.route)?.color ?? "#141414" }}>{p.route}</span>
+                )}
+              </div>
+              {isCenter && (
+                <span className="p6-anim pointer-events-none absolute -top-[52px] left-1/2 -ml-8 block" style={{ animation: `p6-land 1400ms cubic-bezier(.2,.7,.3,1) 700ms both` }}>
+                  <span className="block" style={{ animation: "p6-bob 2.4s ease-in-out 2.2s infinite" }}><Pigeon className="h-14 w-[74px]" /></span>
+                </span>
+              )}
             </div>
-          </section>
-        ))
-      )}
-
-      {selecting && sel.length > 0 && (
-        <div className="fixed inset-x-4 bottom-24 z-40 mx-auto flex max-w-md items-center justify-between rounded-full border border-hair bg-raised py-2 pl-5 pr-2 shadow-2xl md:bottom-6">
-          <span className="text-sm">{sel.length} selected</span>
-          <button onClick={() => router.push(`/transfer?ids=${sel.join(",")}`)} className="btn-cream"><ArrowLeftRight size={14} /> Transfer</button>
-        </div>
-      )}
-
-      <FilterSheet open={sheet} onClose={() => setSheet(false)} value={f} onChange={setF} stops={stops.filter((s) => s.position < 99)} lines={lines}
-        tagCounts={tagCounts} formatCounts={formatCounts} resultCount={photos.length} />
-      {open && <PhotoViewer photo={open} stops={stops} lines={lines} onClose={() => setOpen(null)}
-        onUpdate={(p) => { setOpen(p); setRaw((r) => r.map((x) => (x.id === p.id ? p : x))); loadAll(); }} />}
+          );
+        })}
+      </div>
     </div>
   );
 }
