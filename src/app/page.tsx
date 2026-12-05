@@ -33,7 +33,7 @@ export default function Splash() {
     return () => { window.removeEventListener("scroll", onScroll); cancelAnimationFrame(raf); };
   }, []);
   return (
-    <div className="relative flex min-h-[110dvh] flex-col overflow-hidden">
+    <div className="relative flex min-h-[calc(100dvh+18vh)] flex-col overflow-hidden">
       <style>{`
         @keyframes p6-rise { from { transform: translate(-50%, 120%) rotate(var(--r)); opacity: 0 } to { transform: translate(-50%, 0) rotate(var(--r)); opacity: 1 } }
         @keyframes p6-fly { 0% { transform: translate(240px,-200px) rotate(-18deg) scale(.7); opacity: 0 } 15% { opacity: 1 } 45% { transform: translate(120px,-150px) rotate(-10deg) scale(.85) } 75% { transform: translate(30px,-50px) rotate(-3deg) scale(.97) } 90% { transform: translate(-3px,4px) rotate(2deg) scale(1) } 100% { transform: translate(0,0) rotate(0) scale(1); opacity: 1 } }
@@ -41,7 +41,6 @@ export default function Splash() {
         @keyframes p6-idle { 0%,100% { transform: translateY(0) rotate(0) } 20% { transform: translateY(-2px) rotate(-2deg) } 40% { transform: translateY(0) rotate(0) } 60% { transform: translateY(-1px) rotate(1.5deg) } 80% { transform: translateY(0) rotate(0) } }
         @keyframes p6-tilt { from { transform: translateY(40px) rotate(0); opacity: 0 } to { transform: translateY(0) rotate(9deg); opacity: 1 } }
         @keyframes p6-tilt2 { from { transform: translateY(40px) rotate(0); opacity: 0 } to { transform: translateY(0) rotate(-12deg); opacity: .9 } }
-        @keyframes p6-float { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-7px) } }
         @media (prefers-reduced-motion: reduce) { .p6-anim { animation: none !important; opacity: 1 !important } }
       `}</style>
       <header className="relative z-10 flex flex-col items-center px-6 pt-8 text-center md:pt-10">
@@ -56,7 +55,7 @@ export default function Splash() {
         </div>
       </header>
 
-      <div ref={fanRef} className="relative mt-auto h-[34vh] min-h-[220px] w-full pt-16 md:h-[40vh]" style={{ ["--sy" as string]: "0" }}>
+      <div ref={fanRef} className="relative mt-auto h-[calc(var(--fanh)+18vh)] w-full pt-16 [--fanh:34vh] md:[--fanh:40vh]" style={{ ["--sy" as string]: "0" }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/brand/ticket-olive.webp" alt="" aria-hidden className="p6-anim pointer-events-none absolute -top-[14%] right-[2%] z-0 hidden w-[22%] max-w-[300px] md:block" style={{ animation: "p6-tilt 900ms cubic-bezier(.2,.8,.2,1) 1100ms both" }} />
         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -66,9 +65,9 @@ export default function Splash() {
           const isCenter = i === 3;
           return (
             <div key={i} className="p6-anim absolute bottom-0 w-[34%] max-w-[300px] overflow-visible rounded-t-2xl border-[7px] border-b-0 sm:w-[24%] md:w-[20%]"
-              style={{ left: `${f.x}%`, height: `${f.h * 100}%`, borderColor: ROUTE[i], background: ROUTE[i], zIndex: 10 - Math.abs(i - 3),
+              style={{ left: `${f.x}%`, height: `calc(${f.h} * var(--fanh) + 18vh)`, translate: `calc(var(--sy) * ${(i - 3) * 0.05}px) calc(var(--sy) * ${-0.12 + Math.abs(i - 3) * 0.03}px)`, rotate: `calc(var(--sy) * ${(i - 3) * 0.004}deg)`, borderColor: ROUTE[i], background: ROUTE[i], zIndex: 10 - Math.abs(i - 3),
                 ["--r" as string]: `${f.r}deg`, animation: `p6-rise 700ms cubic-bezier(.2,.8,.2,1) ${delay}ms both`, transform: `translate(-50%,0) rotate(${f.r}deg)` }}>
-              <div className="p6-anim relative h-full overflow-hidden rounded-t-lg bg-raised" style={{ animation: `p6-float ${6 + (i % 3)}s ease-in-out ${1.2 + i * 0.35}s infinite`, translate: `calc(var(--sy) * ${(i - 3) * 0.06}px) calc(var(--sy) * ${-0.08 - Math.abs(i - 3) * 0.05}px)`, transition: "translate 120ms linear" }}>
+              <div className="relative h-full overflow-hidden rounded-t-lg bg-raised">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={HERO[i].src} alt={HERO[i].alt} loading={isCenter ? "eager" : "lazy"} className="h-full w-full object-cover" />
               </div>
