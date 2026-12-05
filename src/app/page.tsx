@@ -80,6 +80,11 @@ export default function Splash() {
               style={{ left: `${f.x}%`, height: `calc(${f.h} * var(--fanh) + 22vh)`, translate: `calc(var(--sy) * ${(i - 3) * 0.05}px) calc(var(--sy) * ${-0.12 + Math.abs(i - 3) * 0.03}px)`, rotate: `calc(var(--sy) * ${(i - 3) * 0.004}deg)`, borderColor: ROUTE[i], background: ROUTE[i],
                 ["--r" as string]: `${f.r}deg`, animation: `p6-rise 700ms cubic-bezier(.2,.8,.2,1) ${delay}ms both`, transform: `translate(-50%,0) rotate(${f.r}deg)` }}>
               <div className="relative h-full overflow-hidden rounded-t-lg bg-raised">
+                {tick > 0 && (() => {
+                  const prev = HERO[(i + tick - 1) % HERO.length];
+                  // eslint-disable-next-line @next/next/no-img-element
+                  return prev.wide ? <img key={"prev" + tick} src={prev.src} alt="" aria-hidden className="absolute inset-0 h-full w-full object-cover blur-xl brightness-90" /> : <img key={"prev" + tick} src={prev.src} alt="" aria-hidden className="absolute inset-0 h-full w-full object-cover" />;
+                })()}
                 {(() => {
                   const h = HERO[(i + tick) % HERO.length];
                   return h.wide ? (
