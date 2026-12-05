@@ -6,6 +6,7 @@ import { supabase, publicUrl, BUCKET } from "@/lib/supabase";
 import { useLines, useProfile, useStops } from "@/lib/useData";
 import { fileToImage, resizeImage, formatBytes, OutFormat } from "@/lib/image";
 import { EVENT_NAME } from "@/lib/config";
+import { tagLocally } from "@/lib/localTagger";
 
 type Item = { id: string; file: File; preview: string; status: "ready" | "uploading" | "tagging" | "done" | "error"; tags?: string[]; title?: string; err?: string; outSize?: number };
 type Quality = "original" | "high" | "compressed";
@@ -72,7 +73,8 @@ export default function BoardPage() {
             body: JSON.stringify({ imageUrl: publicUrl(up2.error ? `${base}.${ext}` : `${base}_thumb.webp`), context: `${EVENT_NAME}${stop ? `, ${stop.name}` : ""}` }) });
           ai = await r.json();
         } catch {}
-        const tags = [...new Set([...ai.tags, ...autoTags])].slice(0, 30);
+        if (!ai.tags?.length) ai.tags = await tagLocally(img);
+        const tags = [...new Set([...(ai.tags ?? []), ...autoTags])].slice(0, 30);
         const { error } = await supabase.from("photos").insert({
           storage_path: `${base}.${ext}`, thumb_path: up2.error ? null : `${base}_thumb.webp`,
           title: ai.title ?? it.file.name.replace(/\.[^.]+$/, "").slice(0, 120), tags,
