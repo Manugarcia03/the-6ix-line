@@ -8,7 +8,7 @@ export default function LineTimeline({ stops, counts, active, onPick }: {
 }) {
   if (!stops.length) return null;
   const activeIdx = stops.findIndex((s) => active.includes(s.id));
-  const pigeonAt = activeIdx >= 0 ? activeIdx : Math.floor(stops.length / 2);
+  const pigeonAt = activeIdx >= 0 ? activeIdx : Math.floor((stops.length - 1) / 2);
   return (
     <div>
       <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-muted">Jump to a moment · tap a stop to see its photos</p>
