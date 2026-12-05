@@ -42,7 +42,7 @@ export default function TicketPage({ params }: { params: Promise<{ id: string }>
       </header>
       {share === undefined ? <p className="mt-16 text-center text-muted">Loading ticket…</p> : share === null ? (
         <div className="mt-10 text-center">
-          <QuietPlatform label={userId ? "Ticket expired" : "Private ticket"} title={userId ? "this train has left" : "riders only"} />
+          <QuietPlatform label={userId ? "Ticket expired" : "Private ticket"} title={userId ? "This train has left" : "Riders only"} />
           {!userId && <Link href="/signin" className="btn-cream mt-6">Sign in to open it</Link>}
         </div>
       ) : (

@@ -157,7 +157,7 @@ function MapInner() {
         <div className="mt-8 grid grid-cols-2 gap-2 md:grid-cols-4">{Array.from({ length: 8 }).map((_, i) => <div key={i} className="aspect-square animate-pulse rounded-xl bg-surface" />)}</div>
       ) : photos.length === 0 ? (
         <div className="mt-8 flex flex-col items-center gap-3 text-center">
-          <QuietPlatform title={all.length === 0 ? "your first photo" : "no matches here"} label={all.length === 0 ? "Next stop" : "Quiet platform"} />
+          <QuietPlatform title={all.length === 0 ? "Nothing on this line yet" : "No photos at this stop"} label={all.length === 0 ? "Next stop · your first photo" : "Nothing matches"} />
           <p className="mt-2 max-w-xs text-sm text-muted">{all.length === 0 ? "Board your first photos and they show up here, sorted by stop." : "Try fewer filters or another search."}</p>
           {all.length === 0 ? <Link href="/board" className="btn-cream">Board photos</Link> : <button onClick={() => { setF(EMPTY_FILTERS); setQ(""); }} className="btn-ghost">Clear filters</button>}
         </div>
