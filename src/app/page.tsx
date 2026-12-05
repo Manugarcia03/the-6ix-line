@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Logo from "@/components/Logo";
 import Mascot from "@/components/Mascot";
@@ -13,11 +13,11 @@ const FAN = [
 ];
 const ORDER = [3, 2, 4, 1, 5, 0, 6];
 // Hero photos by fan position (left to right). Center three = Manuela's venue shots; outer = Unsplash (free license, hotlinked).
-const HERO = [
+const HERO: { src: string; alt: string; wide?: boolean }[] = [
   { src: "https://images.unsplash.com/photo-1517090504586-fde19ea6066f?w=700&h=900&q=75&auto=format&fit=crop", alt: "Toronto skyline from the islands" },
   { src: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=700&h=900&q=75&auto=format&fit=crop", alt: "A team coding together" },
   { src: "/hero/hero-room.webp", alt: "The hacking hall under string lights" },
-  { src: "/hero/hero-selfie.webp", alt: "Two hackers smiling at Hack the 6ix" },
+  { src: "/hero/hero-selfie.webp", alt: "Two hackers smiling at Hack the 6ix", wide: true },
   { src: "/hero/hero-table.webp", alt: "Teams working at long tables" },
   { src: "https://images.unsplash.com/photo-1513104890138-7c749659a591?w=700&h=900&q=75&auto=format&fit=crop", alt: "Late-night pizza" },
   { src: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=700&h=900&q=75&auto=format&fit=crop", alt: "Crowd at the demo stage" },
@@ -25,6 +25,13 @@ const HERO = [
 
 export default function Splash() {
   const fanRef = useRef<HTMLDivElement>(null);
+  const [tick, setTick] = useState(0);
+  const [paused, setPaused] = useState(false);
+  useEffect(() => {
+    if (paused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const t = setInterval(() => setTick((n) => n + 1), 3200);
+    return () => clearInterval(t);
+  }, [paused]);
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let raf = 0;
@@ -41,6 +48,9 @@ export default function Splash() {
         @keyframes p6-idle { 0%,100% { transform: translateY(0) rotate(0) } 20% { transform: translateY(-2px) rotate(-2deg) } 40% { transform: translateY(0) rotate(0) } 60% { transform: translateY(-1px) rotate(1.5deg) } 80% { transform: translateY(0) rotate(0) } }
         @keyframes p6-tilt { from { transform: translateY(40px) rotate(0); opacity: 0 } to { transform: translateY(0) rotate(9deg); opacity: 1 } }
         @keyframes p6-tilt2 { from { transform: translateY(40px) rotate(0); opacity: 0 } to { transform: translateY(0) rotate(-12deg); opacity: .9 } }
+        @keyframes p6-bob2 { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-10px) } }
+        @keyframes p6-fade { from { opacity: 0; transform: scale(1.04) } to { opacity: 1; transform: scale(1) } }
+        .p6-fan:hover .p6-bobw { animation-play-state: paused }
         @media (prefers-reduced-motion: reduce) { .p6-anim { animation: none !important; opacity: 1 !important } }
       `}</style>
       <header className="relative z-10 flex flex-col items-center px-6 pt-8 text-center md:pt-10">
@@ -55,7 +65,7 @@ export default function Splash() {
         </div>
       </header>
 
-      <div ref={fanRef} className="relative mt-auto h-[calc(var(--fanh)+18vh)] w-full pt-16 [--fanh:34vh] md:[--fanh:40vh]" style={{ ["--sy" as string]: "0" }}>
+      <div ref={fanRef} onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} className="p6-fan relative mt-auto h-[calc(var(--fanh)+18vh)] w-full pt-16 [--fanh:34vh] md:[--fanh:40vh]" style={{ ["--sy" as string]: "0" }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/brand/ticket-olive.webp" alt="" aria-hidden className="p6-anim pointer-events-none absolute -top-[14%] right-[2%] z-0 hidden w-[22%] max-w-[300px] md:block" style={{ animation: "p6-tilt 900ms cubic-bezier(.2,.8,.2,1) 1100ms both" }} />
         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -64,12 +74,25 @@ export default function Splash() {
           const delay = ORDER.indexOf(i) * 90;
           const isCenter = i === 3;
           return (
-            <div key={i} className="p6-anim absolute -bottom-[4vh] w-[34%] max-w-[300px] overflow-visible rounded-t-2xl border-[7px] border-b-0 sm:w-[24%] md:w-[20%]"
-              style={{ left: `${f.x}%`, height: `calc(${f.h} * var(--fanh) + 22vh)`, translate: `calc(var(--sy) * ${(i - 3) * 0.05}px) calc(var(--sy) * ${-0.12 + Math.abs(i - 3) * 0.03}px)`, rotate: `calc(var(--sy) * ${(i - 3) * 0.004}deg)`, borderColor: ROUTE[i], background: ROUTE[i], zIndex: 10 - Math.abs(i - 3),
+            <div key={i} className="p6-bobw pointer-events-none absolute inset-0" style={{ zIndex: 10 - Math.abs(i - 3), animation: `p6-bob2 ${5 + (i % 3)}s ease-in-out ${1.8 + i * 0.4}s infinite` }}>
+            <div className="p6-anim pointer-events-auto absolute -bottom-[4vh] w-[34%] max-w-[300px] overflow-visible rounded-t-2xl border-[7px] border-b-0 sm:w-[24%] md:w-[20%]"
+              style={{ left: `${f.x}%`, height: `calc(${f.h} * var(--fanh) + 22vh)`, translate: `calc(var(--sy) * ${(i - 3) * 0.05}px) calc(var(--sy) * ${-0.12 + Math.abs(i - 3) * 0.03}px)`, rotate: `calc(var(--sy) * ${(i - 3) * 0.004}deg)`, borderColor: ROUTE[i], background: ROUTE[i],
                 ["--r" as string]: `${f.r}deg`, animation: `p6-rise 700ms cubic-bezier(.2,.8,.2,1) ${delay}ms both`, transform: `translate(-50%,0) rotate(${f.r}deg)` }}>
               <div className="relative h-full overflow-hidden rounded-t-lg bg-raised">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={HERO[i].src} alt={HERO[i].alt} loading={isCenter ? "eager" : "lazy"} className="h-full w-full object-cover" />
+                {(() => {
+                  const h = HERO[(i + tick) % HERO.length];
+                  return h.wide ? (
+                    <div key={h.src} className="p6-anim absolute inset-0" style={{ animation: "p6-fade 700ms ease-out both" }}>
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={h.src} alt="" aria-hidden className="absolute inset-0 h-full w-full scale-110 object-cover blur-xl brightness-90" />
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={h.src} alt={h.alt} className="absolute inset-x-0 top-[12%] w-full object-contain" />
+                    </div>
+                  ) : (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img key={h.src} src={h.src} alt={h.alt} className="p6-anim absolute inset-0 h-full w-full object-cover" style={{ animation: "p6-fade 700ms ease-out both" }} />
+                  );
+                })()}
               </div>
               {isCenter && (
                 <span className="p6-anim pointer-events-none absolute -top-[86px] left-1/2 -ml-11 block md:-top-[108px] md:-ml-14" style={{ animation: `p6-fly 1000ms cubic-bezier(.33,.0,.25,1) 800ms both`, willChange: "transform" }}>
@@ -78,6 +101,7 @@ export default function Splash() {
                   </span>
                 </span>
               )}
+            </div>
             </div>
           );
         })}
