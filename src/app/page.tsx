@@ -11,15 +11,15 @@ const FAN = [
   { x: 74, h: 0.7, r: 1 }, { x: 88, h: 0.56, r: 2 }, { x: 103, h: 0.42, r: 4 },
 ];
 const ORDER = [3, 2, 4, 1, 5, 0, 6];
-// Hero photos by fan position (left to right). Manuela's shots from the venue; center = selfie.
+// Hero photos by fan position (left to right). Center three = Manuela's venue shots; outer = Unsplash (free license, hotlinked).
 const HERO = [
-  { src: "/hero/hero-lights.webp", alt: "String lights over the hacking hall" },
-  { src: "/hero/hero-poinsettia.webp", alt: "Hackers at laptops beside a poinsettia" },
+  { src: "https://images.unsplash.com/photo-1517090504586-fde19ea6066f?w=700&h=900&q=75&auto=format&fit=crop", alt: "Toronto skyline from the islands" },
+  { src: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=700&h=900&q=75&auto=format&fit=crop", alt: "A team coding together" },
   { src: "/hero/hero-room.webp", alt: "The hacking hall under string lights" },
   { src: "/hero/hero-selfie.webp", alt: "Two hackers smiling at Hack the 6ix" },
   { src: "/hero/hero-table.webp", alt: "Teams working at long tables" },
-  { src: "/hero/hero-sketch.webp", alt: "A notebook with a system sketch" },
-  { src: "/hero/hero-laptops.webp", alt: "Teams heads-down on laptops" },
+  { src: "https://images.unsplash.com/photo-1513104890138-7c749659a591?w=700&h=900&q=75&auto=format&fit=crop", alt: "Late-night pizza" },
+  { src: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=700&h=900&q=75&auto=format&fit=crop", alt: "Crowd at the demo stage" },
 ];
 
 export default function Splash() {
