@@ -57,9 +57,9 @@ export default function FilterSheet({ open, onClose, value, onChange, stops, lin
         <div className="flex-1 overflow-y-auto">
           <section className="border-b border-hair px-5 py-4">
             <p className="mb-3 font-display text-[15px] font-semibold">Sort by</p>
-            <div className="grid grid-cols-3 rounded-full border border-hair p-1 text-xs">
+            <div className="grid grid-cols-3 rounded-lg bg-ink p-1 text-xs">
               {(["newest", "oldest", "liked"] as const).map((s) => (
-                <button key={s} onClick={() => set({ sort: s })} className={`rounded-full py-1.5 ${f.sort === s ? "bg-cream text-ink" : "text-muted"}`}>
+                <button key={s} onClick={() => set({ sort: s })} className={`rounded-md py-1.5 ${f.sort === s ? "bg-cream text-surface" : "text-muted"}`}>
                   {s === "liked" ? "Most liked" : s[0].toUpperCase() + s.slice(1)}
                 </button>
               ))}

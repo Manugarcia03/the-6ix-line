@@ -20,17 +20,17 @@ export default function ProfilePage() {
   const line = lines.find((l) => l.letter === profile.line);
   return (
     <div className="mx-auto max-w-3xl px-4 pb-10 pt-6 md:px-8 md:pt-9">
-      <h1 className="font-display text-3xl font-bold tracking-tight md:text-4xl">Profile</h1>
-      <div className="mt-6 overflow-hidden rounded-2xl bg-cream text-ink">
+      <h1 className="font-display text-5xl font-semibold leading-none tracking-[-0.04em] md:text-7xl">Profile</h1>
+      <div className="mt-6 overflow-hidden rounded-xl bg-cream text-surface">
         <div className="h-2" style={{ background: line?.color ?? "#e8412c" }} />
         <div className="flex items-start justify-between gap-4 p-5">
           <div className="min-w-0">
             <p className="font-mono text-[10px] uppercase tracking-widest opacity-60">{APP_NAME} · rider pass</p>
-            <p className="mt-1 truncate font-display text-2xl font-bold">{profile.name || (userId ? "New rider" : "Guest rider")}</p>
+            <p className="mt-1 truncate font-display text-2xl font-semibold">{profile.name || (userId ? "New rider" : "Guest rider")}</p>
             <p className="text-sm opacity-70">{line ? `Line ${line.letter} · ${line.team}` : "No team line yet"} · {EVENT_NAME}</p>
             {userId && <div className="mt-4 flex gap-6 font-mono text-xs"><span><b className="text-lg">{mine.length}</b> boarded</span><span><b className="text-lg">{likes}</b> likes</span></div>}
           </div>
-          {line && <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full border-[3px] border-white font-display text-lg font-bold text-ink" style={{ background: line.color }}>{line.letter}</span>}
+          {line && <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full border-[3px] border-white font-display text-lg font-semibold text-white" style={{ background: line.color }}>{line.letter}</span>}
         </div>
       </div>
 

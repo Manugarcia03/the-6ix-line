@@ -106,15 +106,15 @@ export default function BoardPage() {
   const boardedPct = items.length ? done / items.length : 0;
   return (
     <div className="mx-auto max-w-6xl px-4 pb-10 pt-6 md:px-8 md:pt-9">
-      <h1 className="font-display text-3xl font-bold tracking-tight md:text-4xl">Board photos</h1>
+      <h1 className="font-display text-5xl font-semibold leading-none tracking-[-0.04em] md:text-7xl">Board photos</h1>
       <p className="mt-1 text-sm text-muted">Drop your shots on the line. We tag, sort and file them by stop.</p>
 
       <div className="mt-6 grid gap-6 lg:grid-cols-[1fr_400px]">
         <div className="min-w-0 space-y-6">
           <div onDragOver={(e) => { e.preventDefault(); setDrag(true); }} onDragLeave={() => setDrag(false)}
             onDrop={(e) => { e.preventDefault(); setDrag(false); add(e.dataTransfer.files); }}
-            className={`flex flex-col items-center justify-center gap-3 rounded-2xl border-2 border-dashed px-6 py-10 text-center transition md:py-14 ${drag ? "border-sun bg-sun/10" : "border-hair"}`}>
-            <ImagePlus size={30} className="text-sun" />
+            className={`flex flex-col items-center justify-center gap-3 rounded-xl border-2 border-dashed px-6 py-10 text-center transition md:py-14 ${drag ? "border-sun bg-sun/10" : "border-hair"}`}>
+            <ImagePlus size={30} className="text-sunink" />
             <p className="font-display text-xl font-semibold">Drag photos here</p>
             <p className="text-xs text-muted">JPEG, PNG or WebP · up to 15 MB each</p>
             <div className="mt-1 flex gap-2">
@@ -137,10 +137,10 @@ export default function BoardPage() {
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={it.preview} alt="" className={`h-full w-full object-cover ${it.status === "done" ? "" : "opacity-80"}`} />
                     {it.status === "ready" && <button onClick={() => setItems((x) => x.filter((y) => y.id !== it.id))} className="absolute right-1.5 top-1.5 grid h-6 w-6 place-items-center rounded-full bg-ink/80"><X size={12} /></button>}
-                    {it.status === "done" && <span className="absolute right-1.5 top-1.5 grid h-6 w-6 place-items-center rounded-full bg-sun text-ink"><Check size={13} /></span>}
+                    {it.status === "done" && <span className="absolute right-1.5 top-1.5 grid h-6 w-6 place-items-center rounded-full bg-sun text-white"><Check size={13} /></span>}
                     <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 p-2 text-[10px]">
                       {it.status === "uploading" && <span className="flex items-center gap-1"><Loader2 size={11} className="animate-spin" /> Boarding…</span>}
-                      {it.status === "tagging" && <span className="flex items-center gap-1 text-sun"><Sparkles size={11} /> AI tagging…</span>}
+                      {it.status === "tagging" && <span className="flex items-center gap-1 text-sunink"><Sparkles size={11} /> AI tagging…</span>}
                       {it.status === "done" && <span className="line-clamp-2">{it.tags?.slice(0, 3).map((t) => `#${t.replace(/\s+/g, "-")}`).join(" ")}</span>}
                       {it.status === "error" && <span className="line-clamp-2 text-signal">{it.err}</span>}
                       {it.status === "ready" && <span className="text-muted">{formatBytes(it.file.size)}</span>}
@@ -155,7 +155,7 @@ export default function BoardPage() {
             <div className="card p-5">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <p className="font-display font-semibold">{busy ? "Boarding now" : "Arrived"} · {done} of {items.length} boarded</p>
-                <p className="font-mono text-[11px] uppercase tracking-widest text-sun">Next stop: {nextStop ? `${nextStop.name} album` : "The Map"}</p>
+                <p className="font-mono text-[11px] uppercase tracking-widest text-sunink">Next stop: {nextStop ? `${nextStop.name} album` : "The Map"}</p>
               </div>
               <div className="relative mt-4 h-4">
                 <div className="absolute inset-x-0 top-1/2 h-1.5 -translate-y-1/2 rounded-full bg-hair" />
@@ -172,7 +172,7 @@ export default function BoardPage() {
         </div>
 
         <aside className="card h-fit space-y-5 p-5 lg:sticky lg:top-6">
-          <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-sun">Boarding pass · {items.length} photos</p>
+          <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-sunink">Boarding pass · {items.length} photos</p>
           <div>
             <p className="label mb-2">Your name</p>
             <input value={profile.name} onChange={(e) => saveProfile({ ...profile, name: e.target.value })} placeholder="So friends can find your shots"
@@ -199,7 +199,7 @@ export default function BoardPage() {
             <p className="label mb-2">AI keywords</p>
             <div className="flex flex-wrap gap-1.5">
               {extraTags.map((t) => (
-                <button key={t} className="chip" onClick={() => setExtraTags(extraTags.filter((x) => x !== t))}><Sparkles size={11} className="text-sun" />#{t} <X size={10} /></button>
+                <button key={t} className="chip" onClick={() => setExtraTags(extraTags.filter((x) => x !== t))}><Sparkles size={11} className="text-sunink" />#{t} <X size={10} /></button>
               ))}
               <form onSubmit={(e) => { e.preventDefault(); const v = tagDraft.trim().toLowerCase().replace(/^#/, ""); if (v && !extraTags.includes(v)) setExtraTags([...extraTags, v]); setTagDraft(""); }}
                 className="chip border-dashed !pr-1.5">
@@ -210,18 +210,18 @@ export default function BoardPage() {
           </div>
           <div>
             <p className="label mb-2">File</p>
-            <div className="flex rounded-full border border-hair p-1 text-xs">
+            <div className="flex rounded-lg bg-ink p-1 text-xs">
               {([["keep", "Keep format"], ["jpeg", "JPEG"], ["png", "PNG"]] as const).map(([k, l]) => (
-                <button key={k} onClick={() => setFormat(k)} className={`flex-1 rounded-full py-1.5 ${format === k ? "bg-cream font-semibold text-ink" : "text-muted"}`}>{l}</button>
+                <button key={k} onClick={() => setFormat(k)} className={`flex-1 rounded-md py-1.5 ${format === k ? "bg-cream font-semibold text-surface" : "text-muted"}`}>{l}</button>
               ))}
             </div>
           </div>
           <div className="flex items-center justify-between gap-3">
-            <div><p className="text-sm">Compress</p><p className="text-xs text-sun">{compress ? `Up to 2048px · ${formatBytes(totalIn)} in` : "Full size"}</p></div>
+            <div><p className="text-sm">Compress</p><p className="text-xs text-sunink">{compress ? `Up to 2048px · ${formatBytes(totalIn)} in` : "Full size"}</p></div>
             <Toggle on={compress} onChange={setCompress} />
           </div>
           <div className="flex items-center justify-between gap-3">
-            <div><p className="text-sm">Strip location data</p><p className="text-xs text-sun">Recommended for public photos</p></div>
+            <div><p className="text-sm">Strip location data</p><p className="text-xs text-sunink">Recommended for public photos</p></div>
             <Toggle on={strip} onChange={setStrip} />
           </div>
           <button disabled={!pending || busy} onClick={board} className="btn-cream w-full !py-3 text-base">
