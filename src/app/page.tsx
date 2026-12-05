@@ -1,9 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
 import Link from "next/link";
-import { supabase, publicUrl } from "@/lib/supabase";
-import type { Photo } from "@/lib/types";
-import { useLines } from "@/lib/useData";
 import Logo from "@/components/Logo";
 import Mascot from "@/components/Mascot";
 import { EVENT_NAME } from "@/lib/config";
@@ -15,17 +11,18 @@ const FAN = [
   { x: 74, h: 0.7, r: 1 }, { x: 88, h: 0.56, r: 2 }, { x: 103, h: 0.42, r: 4 },
 ];
 const ORDER = [3, 2, 4, 1, 5, 0, 6];
+// Hero photos by fan position (left to right). Manuela's shots from the venue; center = selfie.
+const HERO = [
+  { src: "/hero/hero-lights.webp", alt: "String lights over the hacking hall" },
+  { src: "/hero/hero-poinsettia.webp", alt: "Hackers at laptops beside a poinsettia" },
+  { src: "/hero/hero-room.webp", alt: "The hacking hall under string lights" },
+  { src: "/hero/hero-selfie.webp", alt: "Two hackers smiling at Hack the 6ix" },
+  { src: "/hero/hero-table.webp", alt: "Teams working at long tables" },
+  { src: "/hero/hero-sketch.webp", alt: "A notebook with a system sketch" },
+  { src: "/hero/hero-laptops.webp", alt: "Teams heads-down on laptops" },
+];
 
 export default function Splash() {
-  const lines = useLines();
-  const [photos, setPhotos] = useState<Photo[]>([]);
-  const [count, setCount] = useState<number | null>(null);
-  useEffect(() => {
-    supabase.from("photos").select("*", { count: "exact" }).order("liked", { ascending: false }).order("created_at", { ascending: false }).limit(7)
-      .then(({ data, count }) => { setPhotos((data as Photo[]) ?? []); setCount(count ?? 0); });
-  }, []);
-  // put best photo in the center card
-  const slot = (i: number) => photos[ORDER.indexOf(i)];
   return (
     <div className="relative flex min-h-dvh flex-col overflow-hidden">
       <style>{`
@@ -49,7 +46,6 @@ export default function Splash() {
 
       <div className="relative mt-auto h-[34vh] min-h-[220px] w-full pt-16 md:h-[40vh]">
         {FAN.map((f, i) => {
-          const p = slot(i);
           const delay = ORDER.indexOf(i) * 90;
           const isCenter = i === 3;
           return (
@@ -57,16 +53,8 @@ export default function Splash() {
               style={{ left: `${f.x}%`, height: `${f.h * 100}%`, borderColor: ROUTE[i], background: ROUTE[i], zIndex: 10 - Math.abs(i - 3),
                 ["--r" as string]: `${f.r}deg`, animation: `p6-rise 700ms cubic-bezier(.2,.8,.2,1) ${delay}ms both`, transform: `translate(-50%,0) rotate(${f.r}deg)` }}>
               <div className="relative h-full overflow-hidden rounded-t-lg bg-raised">
-                {p ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img src={publicUrl(p.thumb_path ?? p.storage_path)} alt={p.title ?? ""} className="h-full w-full object-cover" />
-                ) : (
-                  <div className="h-full w-full bg-[radial-gradient(circle,rgba(20,20,20,.18)_1.5px,transparent_1.6px)] [background-size:14px_14px]" />
-                )}
-                {p?.route && (
-                  <span className="absolute left-3 top-3 grid h-7 w-7 place-items-center rounded-full font-display text-xs font-semibold text-white ring-2 ring-white"
-                    style={{ background: lines.find((l) => l.letter === p.route)?.color ?? "#141414" }}>{p.route}</span>
-                )}
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={HERO[i].src} alt={HERO[i].alt} loading={isCenter ? "eager" : "lazy"} className="h-full w-full object-cover" />
               </div>
               {isCenter && (
                 <span className="p6-anim pointer-events-none absolute -top-[86px] left-1/2 -ml-11 block md:-top-[108px] md:-ml-14" style={{ animation: `p6-fly 1000ms cubic-bezier(.33,.0,.25,1) 800ms both`, willChange: "transform" }}>
