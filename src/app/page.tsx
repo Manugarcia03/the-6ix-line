@@ -108,7 +108,7 @@ function MapInner() {
       </div>
       <div className="flex items-end justify-between gap-4">
         <div>
-          <h1 className="font-display text-3xl font-bold tracking-tight md:text-4xl">The Map</h1>
+          <h1 className="font-display text-5xl font-semibold leading-none tracking-[-0.04em] md:text-7xl">The Map</h1>
           <p className="mt-1 text-sm text-muted">{all.length} photos · showing {photos.length}</p>
         </div>
         <div className="flex gap-2">
@@ -119,7 +119,7 @@ function MapInner() {
         </div>
       </div>
 
-      <label className="mt-5 flex items-center gap-2 rounded-full border border-hair bg-surface px-4 py-2.5 focus-within:border-muted">
+      <label className="mt-5 flex items-center gap-2 rounded-lg bg-surface px-4 py-3 focus-within:border-muted">
         <Search size={16} className="text-muted" />
         <input value={q} onChange={(e) => setQ(e.target.value)} placeholder='Search photos, people, places… try "demo stage" or "pizza"'
           className="w-full bg-transparent text-sm outline-none placeholder:text-muted" />
@@ -128,7 +128,7 @@ function MapInner() {
 
       <div className="no-scrollbar -mx-4 mt-3 flex gap-2 overflow-x-auto px-4 md:mx-0 md:px-0">
         <button className="chip" onClick={() => setSheet(true)} data-on={nFilters > 0}>
-          <SlidersHorizontal size={12} /> Filters {nFilters > 0 && <span className="grid h-4 min-w-4 place-items-center rounded-full bg-sun px-1 text-[10px] text-ink">{nFilters}</span>}
+          <SlidersHorizontal size={12} /> Filters {nFilters > 0 && <span className="grid h-4 min-w-4 place-items-center rounded-full bg-sun px-1 text-[10px] text-white">{nFilters}</span>}
         </button>
         <button className="chip" data-on={f.sort === "liked"} onClick={() => setF({ ...f, sort: f.sort === "liked" ? "newest" : "liked" })}><Star size={12} /> Top moments</button>
         <button className="chip" data-on={f.mine} onClick={() => setF({ ...f, mine: !f.mine })}>Uploaded by me</button>
@@ -142,7 +142,7 @@ function MapInner() {
         <div className="mt-3 flex flex-wrap items-center gap-2">
           <span className="label">Applied</span>
           {applied.map((a) => (
-            <button key={a.label} onClick={a.clear} className="inline-flex items-center gap-1 rounded-full bg-cobalt px-2.5 py-1 text-[11px] capitalize">{a.label} <X size={10} /></button>
+            <button key={a.label} onClick={a.clear} className="inline-flex items-center gap-1 rounded-md bg-cobalt px-2.5 py-1 text-[11px] capitalize text-white">{a.label} <X size={10} /></button>
           ))}
           <button onClick={() => setF(EMPTY_FILTERS)} className="text-[11px] underline">Clear all</button>
         </div>
@@ -179,8 +179,8 @@ function MapInner() {
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={publicUrl(p.thumb_path ?? p.storage_path)} alt={p.title ?? p.tags.join(", ")} loading="lazy"
                       className={`h-full w-full object-cover transition duration-300 group-hover:scale-[1.03] ${on ? "opacity-70" : ""}`} />
-                    {p.tags[0] && <span className="absolute bottom-2 left-2 rounded-full bg-ink/80 px-2 py-0.5 text-[10px] opacity-0 transition group-hover:opacity-100">{p.tags.slice(0, 2).join(" · ")}</span>}
-                    {selecting && <span className={`absolute right-2 top-2 grid h-6 w-6 place-items-center rounded-full border-2 text-xs ${on ? "border-sun bg-sun text-ink" : "border-cream bg-ink/40"}`}>{on ? sel.indexOf(p.id) + 1 : ""}</span>}
+                    {p.tags[0] && <span className="absolute bottom-2 left-2 rounded-md bg-surface/90 px-2 py-0.5 text-[10px] opacity-0 transition group-hover:opacity-100">{p.tags.slice(0, 2).join(" · ")}</span>}
+                    {selecting && <span className={`absolute right-2 top-2 grid h-6 w-6 place-items-center rounded-full border-2 text-xs ${on ? "border-sun bg-sun text-white" : "border-cream bg-ink/40"}`}>{on ? sel.indexOf(p.id) + 1 : ""}</span>}
                   </button>
                 );
               })}

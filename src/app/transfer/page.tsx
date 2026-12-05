@@ -28,9 +28,9 @@ function Toggle({ on, onChange }: { on: boolean; onChange: (v: boolean) => void 
 }
 function Seg<T extends string>({ value, options, onChange }: { value: T; options: { id: T; label: string }[]; onChange: (v: T) => void }) {
   return (
-    <div className="flex rounded-full border border-hair p-1 text-xs">
+    <div className="flex rounded-lg bg-ink p-1 text-xs">
       {options.map((o) => (
-        <button key={o.id} onClick={() => onChange(o.id)} className={`flex-1 rounded-full px-2 py-1.5 ${value === o.id ? "bg-cream font-semibold text-ink" : "text-muted hover:text-cream"}`}>{o.label}</button>
+        <button key={o.id} onClick={() => onChange(o.id)} className={`flex-1 rounded-md px-2 py-1.5 ${value === o.id ? "bg-cream font-semibold text-surface" : "text-muted hover:text-cream"}`}>{o.label}</button>
       ))}
     </div>
   );
@@ -188,7 +188,7 @@ function TransferInner() {
   if (!ids.length) {
     return (
       <div className="mx-auto max-w-6xl px-4 pb-10 pt-6 md:px-8 md:pt-9">
-        <h1 className="font-display text-3xl font-bold tracking-tight md:text-4xl">Transfer</h1>
+        <h1 className="font-display text-5xl font-semibold leading-none tracking-[-0.04em] md:text-7xl">Transfer</h1>
         <p className="mt-1 font-mono text-[11px] uppercase tracking-[0.14em] text-muted">Pick photos to crop, convert and share</p>
         {recent.length === 0 ? (
           <div className="card mt-8 p-10 text-center text-sm text-muted">No photos yet. <Link href="/board" className="underline">Board some first.</Link></div>
@@ -203,14 +203,14 @@ function TransferInner() {
     <div className="mx-auto max-w-7xl px-4 pb-10 pt-5 md:px-8 md:pt-9">
       {toast && (
         <div className="fixed left-1/2 top-4 z-50 flex -translate-x-1/2 items-center gap-2 rounded-full border border-go/50 bg-surface px-4 py-2.5 text-sm shadow-2xl">
-          <span className="grid h-5 w-5 place-items-center rounded-full bg-go text-ink"><Check size={12} /></span>{toast}
+          <span className="grid h-5 w-5 place-items-center rounded-full bg-go text-white"><Check size={12} /></span>{toast}
         </div>
       )}
       <div className="flex items-start justify-between gap-4">
         <div className="flex items-start gap-2">
           <Link href="/" className="mt-1.5 md:hidden"><ChevronLeft size={22} /></Link>
           <div>
-            <h1 className="font-display text-3xl font-bold tracking-tight md:text-4xl">Transfer</h1>
+            <h1 className="font-display text-5xl font-semibold leading-none tracking-[-0.04em] md:text-7xl">Transfer</h1>
             <p className="mt-1 font-mono text-[11px] uppercase tracking-[0.14em] text-muted">
               {mainStop ? `Stop ${mainStop.position} · ${mainStop.name} · ` : ""}{photos.length} photo{photos.length === 1 ? "" : "s"} selected
             </p>
@@ -223,7 +223,7 @@ function TransferInner() {
         <div className="min-w-0">
           {cur && (
             <div ref={previewRef} onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={() => (drag.current = null)}
-              className={`relative mx-auto touch-none select-none overflow-hidden rounded-2xl bg-surface ${crop ? "cursor-grab active:cursor-grabbing" : ""}`}
+              className={`relative mx-auto touch-none select-none overflow-hidden rounded-xl bg-surface ${crop ? "cursor-grab active:cursor-grabbing" : ""}`}
               style={{ aspectRatio: cur.width && cur.height ? `${cur.width}/${cur.height}` : "4/3", maxHeight: "62vh" }}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={publicUrl(cur.storage_path)} alt={cur.title ?? ""} draggable={false} className="h-full w-full object-contain" />
@@ -235,7 +235,7 @@ function TransferInner() {
                   <span className="absolute -bottom-1 -right-1 h-4 w-4 border-b-4 border-r-4 border-sun" />
                 </div>
               )}
-              <span className="pointer-events-none absolute bottom-3 left-3 rounded-full bg-ink/85 px-3 py-1.5 font-mono text-[11px]">
+              <span className="pointer-events-none absolute bottom-3 left-3 rounded-md bg-surface/90 px-3 py-1.5 font-mono text-[11px]">
                 {ratio === "original" ? "Original" : ratio} · {outDims}{crop ? " · drag to reframe" : ""}
               </span>
             </div>
@@ -260,7 +260,7 @@ function TransferInner() {
         </div>
 
         <aside className="card h-fit space-y-5 p-5 lg:sticky lg:top-6">
-          <h2 className="font-display text-xl font-bold">Format &amp; share</h2>
+          <h2 className="font-display text-xl font-semibold">Format &amp; share</h2>
           <div>
             <p className="label mb-2">Format for</p>
             <Seg value={ratio} onChange={(v) => { setRatio(v); setPreset(""); setShare(null); }}
@@ -278,7 +278,7 @@ function TransferInner() {
           </div>
           {outType !== "image/png" && (
             <div>
-              <p className="mb-2 flex justify-between text-sm"><span>Quality</span><span className="font-mono text-xs text-sun">{Math.round(quality * 100)}%</span></p>
+              <p className="mb-2 flex justify-between text-sm"><span>Quality</span><span className="font-mono text-xs text-sunink">{Math.round(quality * 100)}%</span></p>
               <input type="range" min={0.4} max={1} step={0.01} value={quality} onChange={(e) => setQuality(+e.target.value)} className="w-full accent-[var(--color-sun)]" />
             </div>
           )}
@@ -308,7 +308,7 @@ function TransferInner() {
           </div>
           <div className="flex items-center justify-between gap-3 text-sm">
             <span>Link expires</span>
-            <select value={expiry} onChange={(e) => { setExpiry(e.target.value as typeof expiry); setShare(null); }} className="rounded-full border border-hair bg-ink px-3 py-1.5 text-xs outline-none">
+            <select value={expiry} onChange={(e) => { setExpiry(e.target.value as typeof expiry); setShare(null); }} className="rounded-md border border-hair bg-ink px-3 py-1.5 text-xs outline-none">
               {EXPIRY.map((x) => <option key={x.id} value={x.id}>{x.label}</option>)}
             </select>
           </div>
@@ -338,7 +338,7 @@ function TransferInner() {
             <TicketCard cover={cur ? publicUrl(cur.thumb_path ?? cur.storage_path) : undefined} title={ticketTitle}
               meta={`${photos.length} photos${line ? ` · Line ${line.letter} · ${line.team}` : ""}`} stops={stops} activeStopId={mainStopId}
               lineColor={line?.color} lineLetter={line?.letter} url={share.url} />
-            <div className="mt-3 rounded-2xl bg-cream p-5">{/* eslint-disable-next-line @next/next/no-img-element */}<img src={share.qr} alt="QR code" className="mx-auto w-48" /></div>
+            <div className="mt-3 rounded-xl bg-surface p-5">{/* eslint-disable-next-line @next/next/no-img-element */}<img src={share.qr} alt="QR code" className="mx-auto w-48" /></div>
             <button onClick={() => setShowQr(false)} className="btn-ghost mx-auto mt-3 flex"><X size={14} /> Close</button>
           </div>
         </div>
@@ -359,7 +359,7 @@ function SelectGrid({ photos, onDone }: { photos: Photo[]; onDone: (ids: string[
               className={`relative aspect-square overflow-hidden rounded-xl bg-surface ${on ? "ring-2 ring-sun" : ""}`}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={publicUrl(p.thumb_path ?? p.storage_path)} alt="" className={`h-full w-full object-cover ${on ? "opacity-75" : ""}`} />
-              {on && <span className="absolute right-2 top-2 grid h-6 w-6 place-items-center rounded-full bg-sun text-xs font-bold text-ink">{sel.indexOf(p.id) + 1}</span>}
+              {on && <span className="absolute right-2 top-2 grid h-6 w-6 place-items-center rounded-full bg-sun text-xs font-semibold text-white">{sel.indexOf(p.id) + 1}</span>}
             </button>
           );
         })}
