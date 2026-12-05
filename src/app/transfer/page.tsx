@@ -188,6 +188,8 @@ function TransferInner() {
   if (!ids.length) {
     return (
       <div className="mx-auto max-w-6xl px-4 pb-10 pt-6 md:px-8 md:pt-9">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/brand/ticket-bw.svg" alt="" aria-hidden className="pointer-events-none float-right hidden h-24 w-auto rotate-[4deg] md:block" />
         <h1 className="font-display text-5xl font-semibold leading-none tracking-[-0.04em] md:text-7xl">Transfer</h1>
         <p className="mt-1 font-mono text-[11px] uppercase tracking-[0.14em] text-muted">Pick photos to crop, convert and share</p>
         {recent.length === 0 ? (
@@ -206,7 +208,9 @@ function TransferInner() {
           <span className="grid h-5 w-5 place-items-center rounded-full bg-go text-white"><Check size={12} /></span>{toast}
         </div>
       )}
-      <div className="flex items-start justify-between gap-4">
+      <div className="relative flex items-start justify-between gap-4">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/brand/ticket-bw.svg" alt="" aria-hidden className="pointer-events-none absolute left-[340px] top-[-6px] hidden h-24 w-auto rotate-[-5deg] opacity-90 xl:block" />
         <div className="flex items-start gap-2">
           <Link href="/map" className="mt-1.5 md:hidden"><ChevronLeft size={22} /></Link>
           <div>

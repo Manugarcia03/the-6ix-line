@@ -18,6 +18,8 @@ export default function QuietPlatform({ label = "Next stop", title = "your first
         <p className="font-mono text-[10px] uppercase tracking-widest text-sunink">{label}</p>
         <p className="truncate font-display text-sm font-semibold sm:text-lg">{title}</p>
       </div>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src="/brand/bubble-tea.svg" alt="" aria-hidden className="absolute left-[38%] top-[48%] h-[10%] w-auto rotate-[-6deg]" />
       <Mascot className="absolute left-[69%] top-[54.5%] h-[16%] w-auto" />
       <span className="absolute left-[34%] top-[58%] h-[2%] w-[30%] rounded-full bg-pink" />
       <span className="absolute left-[34%] top-[62%] h-[3%] w-[30%] rounded-full bg-pink" />

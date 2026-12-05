@@ -22,8 +22,10 @@ export default function LineTimeline({ stops, counts, active, onPick }: {
             {stops.map((s, i) => {
               const on = active.includes(s.id);
               return (
-                <button key={s.id} onClick={() => onPick(s.id)} className="group flex w-24 flex-col items-center text-center first:items-start first:text-left last:items-end last:text-right"
+                <button key={s.id} onClick={() => onPick(s.id)} className="group relative flex w-24 flex-col items-center text-center first:items-start first:text-left last:items-end last:text-right"
                   data-pigeon={i === pigeonAt ? "1" : undefined}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  {s.slug === "meals" && i !== pigeonAt && <img src="/brand/bubble-tea.svg" alt="" aria-hidden className="pointer-events-none absolute -top-11 left-1/2 h-10 w-auto -translate-x-1/2 rotate-[8deg] transition group-hover:-translate-y-1" />}
                   <span className={`block rounded-full border-[3px] border-cream transition group-hover:scale-110 ${on ? "h-7 w-7 -mt-1" : "mt-[2px] h-4 w-4"}`} style={{ background: s.color }} />
                   <span className={`mt-2 text-sm ${on ? "font-semibold underline decoration-sun decoration-2 underline-offset-4" : ""}`}>{s.name}</span>
                   <span className="font-mono text-[10px] text-muted">{counts[s.id] ?? 0} photos</span>
