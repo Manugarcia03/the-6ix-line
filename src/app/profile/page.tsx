@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import { HIDDEN_PHOTO_ID } from "@/lib/config";
 import Link from "next/link";
 import { LogOut } from "lucide-react";
 import { supabase, publicUrl } from "@/lib/supabase";
@@ -14,7 +15,7 @@ export default function ProfilePage() {
   const [mine, setMine] = useState<Photo[]>([]);
   useEffect(() => {
     if (!userId) { setMine([]); return; }
-    supabase.from("photos").select("*").eq("owner_id", userId).order("created_at", { ascending: false }).limit(60).then(({ data }) => setMine((data as Photo[]) ?? []));
+    supabase.from("photos").select("*").neq("id", HIDDEN_PHOTO_ID).eq("owner_id", userId).order("created_at", { ascending: false }).limit(60).then(({ data }) => setMine((data as Photo[]) ?? []));
   }, [userId]);
   const likes = mine.reduce((a, b) => a + b.liked, 0);
   const line = lines.find((l) => l.letter === profile.line);

@@ -10,3 +10,4 @@ export const SOCIAL_RATIOS = [
   { id: "16:9", w: 16, h: 9, label: "Wide", hint: "LinkedIn, X, YouTube" },
 ] as const;
 export type RatioId = (typeof SOCIAL_RATIOS)[number]["id"] | "original";
+export const HIDDEN_PHOTO_ID = "b91b3a41-15bb-47bf-892c-c58ddfe3cb96"; // leftover TEST photo, hidden in code (no SQL delete)

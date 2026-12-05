@@ -1,5 +1,6 @@
 "use client";
 import { Suspense, useCallback, useEffect, useMemo, useState } from "react";
+import { HIDDEN_PHOTO_ID } from "@/lib/config";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Search, SlidersHorizontal, Star, X, CheckSquare, ArrowLeftRight, Upload } from "lucide-react";
@@ -40,14 +41,14 @@ function MapInner() {
   useEffect(() => { const t = setTimeout(() => setQuery(q), 250); return () => clearTimeout(t); }, [q]);
 
   const loadAll = useCallback(() => {
-    supabase.from("photos").select("stop_id,tags,format").limit(5000).then(({ data }) => setAll((data as typeof all) ?? []));
+    supabase.from("photos").select("stop_id,tags,format").neq("id", HIDDEN_PHOTO_ID).limit(5000).then(({ data }) => setAll((data as typeof all) ?? []));
   }, []);
   useEffect(loadAll, [loadAll]);
 
   useEffect(() => {
     let cancelled = false;
     setLoading(true);
-    let req = supabase.from("photos").select("*").limit(500);
+    let req = supabase.from("photos").select("*").neq("id", HIDDEN_PHOTO_ID).limit(500);
     const ts = toTsQuery(query);
     if (ts) req = req.textSearch("search", ts, { config: "simple" });
     if (f.stops.length) req = req.in("stop_id", f.stops);

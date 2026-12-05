@@ -1,5 +1,6 @@
 "use client";
 import { use, useEffect, useMemo, useState } from "react";
+import { HIDDEN_PHOTO_ID } from "@/lib/config";
 import Link from "next/link";
 import { Download } from "lucide-react";
 import { supabase, publicUrl } from "@/lib/supabase";
@@ -23,7 +24,7 @@ export default function TicketPage({ params }: { params: Promise<{ id: string }>
     supabase.from("shares").select("*").eq("id", id).maybeSingle().then(async ({ data }) => {
       setShare(data as Share | null);
       if (!data) return;
-      const { data: ps } = await supabase.from("photos").select("*").in("id", (data as Share).photo_ids);
+      const { data: ps } = await supabase.from("photos").select("*").neq("id", HIDDEN_PHOTO_ID).in("id", (data as Share).photo_ids);
       setPhotos(((data as Share).photo_ids.map((pid) => (ps as Photo[] | null)?.find((p) => p.id === pid)).filter(Boolean) as Photo[]));
     });
   }, [id, ready, userId]);

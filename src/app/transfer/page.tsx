@@ -1,5 +1,6 @@
 "use client";
 import { Suspense, useEffect, useMemo, useRef, useState } from "react";
+import { HIDDEN_PHOTO_ID } from "@/lib/config";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import QRCode from "qrcode";
@@ -69,11 +70,11 @@ function TransferInner() {
   useEffect(() => {
     setShare(null);
     if (!ids.length) {
-      supabase.from("photos").select("*").order("created_at", { ascending: false }).limit(36).then(({ data }) => setRecent((data as Photo[]) ?? []));
+      supabase.from("photos").select("*").neq("id", HIDDEN_PHOTO_ID).order("created_at", { ascending: false }).limit(36).then(({ data }) => setRecent((data as Photo[]) ?? []));
       setPhotos([]);
       return;
     }
-    supabase.from("photos").select("*").in("id", ids).then(({ data }) => {
+    supabase.from("photos").select("*").neq("id", HIDDEN_PHOTO_ID).in("id", ids).then(({ data }) => {
       const list = (data as Photo[]) ?? [];
       setPhotos(ids.map((id) => list.find((p) => p.id === id)).filter(Boolean) as Photo[]);
     });
