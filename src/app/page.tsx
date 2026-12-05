@@ -36,9 +36,6 @@ export default function Splash() {
       `}</style>
       <header className="relative z-10 flex flex-col items-center px-6 pt-8 text-center md:pt-10">
         <Logo />
-        <p className="mt-3 font-mono text-[11px] uppercase tracking-[0.14em] text-muted">
-          {EVENT_NAME}{count !== null ? ` · ${count.toLocaleString()} photos` : ""} · {lines.length || 5} lines
-        </p>
         <h1 className="mt-5 font-display text-5xl font-semibold leading-[0.95] tracking-[-0.04em] sm:text-6xl md:text-7xl lg:text-8xl">
           Every moment,<br />one stop at a time.
         </h1>
