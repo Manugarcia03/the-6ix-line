@@ -5,7 +5,7 @@ import { supabase, publicUrl } from "@/lib/supabase";
 import type { Photo } from "@/lib/types";
 import { useLines } from "@/lib/useData";
 import Logo from "@/components/Logo";
-import Pigeon from "@/components/Pigeon";
+import Mascot from "@/components/Mascot";
 import { EVENT_NAME } from "@/lib/config";
 
 const ROUTE = ["#D6AD55", "#EE6A55", "#F07A2B", "#7D9B3C", "#4AA8E8", "#6E4FD8", "#7D9B3C"];
@@ -68,8 +68,8 @@ export default function Splash() {
                 )}
               </div>
               {isCenter && (
-                <span className="p6-anim pointer-events-none absolute -top-[52px] left-1/2 -ml-8 block" style={{ animation: `p6-land 1400ms cubic-bezier(.2,.7,.3,1) 700ms both` }}>
-                  <span className="block" style={{ animation: "p6-bob 2.4s ease-in-out 2.2s infinite" }}><Pigeon className="h-14 w-[74px]" /></span>
+                <span className="p6-anim pointer-events-none absolute -top-[86px] left-1/2 -ml-11 block md:-top-[108px] md:-ml-14" style={{ animation: `p6-land 1400ms cubic-bezier(.2,.7,.3,1) 700ms both` }}>
+                  <span className="block" style={{ animation: "p6-bob 2.4s ease-in-out 2.2s infinite" }}><Mascot className="h-[90px] w-auto md:h-[112px]" alt="The 6ix pigeon" /></span>
                 </span>
               )}
             </div>

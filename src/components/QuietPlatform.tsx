@@ -1,4 +1,5 @@
 import { Camera } from "lucide-react";
+import Mascot from "./Mascot";
 
 /** Empty state: a quiet platform waiting for the first photo. Pure CSS, no assets. */
 export default function QuietPlatform({ label = "Next stop", title = "your first photo" }: { label?: string; title?: string }) {
@@ -19,6 +20,7 @@ export default function QuietPlatform({ label = "Next stop", title = "your first
         <p className="font-display text-base font-semibold sm:text-lg">{title}</p>
       </div>
       <span className="absolute left-[51%] top-[50%] grid h-[9%] w-[8%] -translate-x-1/2 place-items-center rounded-md bg-cream text-surface"><Camera size={14} /></span>
+      <Mascot className="absolute left-[66%] top-[44%] h-[16%] w-auto" />
       <span className="absolute left-[34%] top-[55%] h-[2%] w-[32%] rounded-full bg-pink" />
       <span className="absolute left-[34%] top-[59.5%] h-[3%] w-[32%] rounded-full bg-pink" />
       <span className="absolute left-[37%] top-[62%] h-[8%] w-[1.5%] bg-muted/50" /><span className="absolute left-[61.5%] top-[62%] h-[8%] w-[1.5%] bg-muted/50" />

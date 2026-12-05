@@ -1,6 +1,6 @@
 "use client";
 import type { Stop } from "@/lib/types";
-import Pigeon from "./Pigeon";
+import Mascot from "./Mascot";
 
 /** Single black line, colored station markers; tap a stop to filter. */
 export default function LineTimeline({ stops, counts, active, onPick }: {
@@ -13,10 +13,10 @@ export default function LineTimeline({ stops, counts, active, onPick }: {
     <div>
       <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-muted">Jump to a moment · tap a stop to see its photos</p>
       <div className="no-scrollbar -mx-4 overflow-x-auto px-4 md:mx-0 md:px-0">
-        <div className="relative min-w-[560px] pt-9">
-          <div className="absolute left-4 right-4 top-[46px] h-[3px] bg-cream" />
-          <span className="pointer-events-none absolute top-0 transition-all duration-500" style={{ left: `calc(${(pigeonAt / Math.max(1, stops.length - 1)) * 100}% + ${pigeonAt === 0 ? 4 : pigeonAt === stops.length - 1 ? -52 : -24}px)` }}>
-            <Pigeon className="h-9 w-12" />
+        <div className="relative min-w-[560px] pt-12">
+          <div className="absolute left-4 right-4 top-[58px] h-[3px] bg-cream" />
+          <span className="pointer-events-none absolute top-0 transition-all duration-500" style={{ left: `calc(${(pigeonAt / Math.max(1, stops.length - 1)) * 100}% + ${pigeonAt === 0 ? 0 : pigeonAt === stops.length - 1 ? -52 : -26}px)` }}>
+            <Mascot className="h-12 w-auto" />
           </span>
           <div className="relative flex justify-between">
             {stops.map((s, i) => {
