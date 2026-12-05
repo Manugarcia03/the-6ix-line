@@ -27,25 +27,25 @@
       }
 
       .cls-7 {
-        fill: #e89052;
+        fill: #ee6a55;
       }
 
       .cls-8 {
-        fill: #43252d;
+        fill: #1c1a1a;
       }
     </style>
     <linearGradient id="linear-gradient" x1="193.78" y1="236.49" x2="93.94" y2="136.65" gradientUnits="userSpaceOnUse">
-      <stop offset=".35" stop-color="#e16e38"/>
-      <stop offset="1" stop-color="#ea983e"/>
+      <stop offset=".35" stop-color="#d9533f"/>
+      <stop offset="1" stop-color="#f08a6c"/>
     </linearGradient>
     <linearGradient id="linear-gradient-2" x1="228.04" y1="312.43" x2="56.91" y2="312.43" gradientUnits="userSpaceOnUse">
-      <stop offset=".15" stop-color="#6d549d"/>
-      <stop offset=".88" stop-color="#5f308c"/>
+      <stop offset=".15" stop-color="#5cb6ee"/>
+      <stop offset=".88" stop-color="#2f86c6"/>
     </linearGradient>
     <linearGradient id="linear-gradient-3" x1="105.49" y1="254.43" x2="227.37" y2="376.3" xlink:href="#linear-gradient-2"/>
     <radialGradient id="radial-gradient" cx="143" cy="377.98" fx="143" fy="377.98" r="55.01" gradientTransform="translate(0 -326.53) scale(1 1.86)" gradientUnits="userSpaceOnUse">
-      <stop offset=".15" stop-color="#6d549d"/>
-      <stop offset=".88" stop-color="#5f308c"/>
+      <stop offset=".15" stop-color="#5cb6ee"/>
+      <stop offset=".88" stop-color="#2f86c6"/>
     </radialGradient>
     <linearGradient id="linear-gradient-4" x1="57.64" y1="154.08" x2="230.93" y2="154.08" xlink:href="#linear-gradient-2"/>
     <linearGradient id="linear-gradient-5" x1="145.03" y1="119.95" x2="221.54" y2="119.95" gradientUnits="userSpaceOnUse">

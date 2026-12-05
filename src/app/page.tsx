@@ -51,6 +51,7 @@ export default function Splash() {
         @keyframes p6-bob2 { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-10px) } }
         @keyframes p6-fade { from { opacity: 0; transform: scale(1.04) } to { opacity: 1; transform: scale(1) } }
         .p6-fan:hover .p6-bobw { animation-play-state: paused }
+        @keyframes p6-pop { from { transform: translateY(12px) scale(.6); opacity: 0 } to { transform: none; opacity: 1 } }
         @media (prefers-reduced-motion: reduce) { .p6-anim { animation: none !important; opacity: 1 !important } }
       `}</style>
       <header className="relative z-10 flex flex-col items-center px-6 pt-8 text-center md:pt-10">
@@ -94,6 +95,13 @@ export default function Splash() {
                   );
                 })()}
               </div>
+              {isCenter && (
+                <span aria-hidden className="p6-anim pointer-events-none absolute -top-[46px] right-[4%] z-[2] block md:-top-[58px]" style={{ animation: "p6-pop 520ms cubic-bezier(.3,1.6,.5,1) 2100ms both" }}>
+                  <span className="absolute -bottom-[3px] left-1/2 h-2 w-[140%] -translate-x-1/2 rounded-[50%] bg-cream/30 blur-[0.5px]" />
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src="/brand/bubble-tea.svg" alt="" className="relative h-[42px] w-auto max-w-none rotate-[6deg] md:h-[54px]" />
+                </span>
+              )}
               {isCenter && (
                 <span aria-hidden className="p6-anim pointer-events-none absolute -top-[9px] left-1/2 z-[1] h-3 w-20 -translate-x-1/2 rounded-[50%] bg-cream/30 blur-[0.5px] md:w-24" style={{ animation: "p6-fade 500ms ease-out 1750ms both" }} />
               )}
