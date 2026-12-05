@@ -64,8 +64,8 @@ export default function Splash() {
           const delay = ORDER.indexOf(i) * 90;
           const isCenter = i === 3;
           return (
-            <div key={i} className="p6-anim absolute bottom-0 w-[34%] max-w-[300px] overflow-visible rounded-t-2xl border-[7px] border-b-0 sm:w-[24%] md:w-[20%]"
-              style={{ left: `${f.x}%`, height: `calc(${f.h} * var(--fanh) + 18vh)`, translate: `calc(var(--sy) * ${(i - 3) * 0.05}px) calc(var(--sy) * ${-0.12 + Math.abs(i - 3) * 0.03}px)`, rotate: `calc(var(--sy) * ${(i - 3) * 0.004}deg)`, borderColor: ROUTE[i], background: ROUTE[i], zIndex: 10 - Math.abs(i - 3),
+            <div key={i} className="p6-anim absolute -bottom-[4vh] w-[34%] max-w-[300px] overflow-visible rounded-t-2xl border-[7px] border-b-0 sm:w-[24%] md:w-[20%]"
+              style={{ left: `${f.x}%`, height: `calc(${f.h} * var(--fanh) + 22vh)`, translate: `calc(var(--sy) * ${(i - 3) * 0.05}px) calc(var(--sy) * ${-0.12 + Math.abs(i - 3) * 0.03}px)`, rotate: `calc(var(--sy) * ${(i - 3) * 0.004}deg)`, borderColor: ROUTE[i], background: ROUTE[i], zIndex: 10 - Math.abs(i - 3),
                 ["--r" as string]: `${f.r}deg`, animation: `p6-rise 700ms cubic-bezier(.2,.8,.2,1) ${delay}ms both`, transform: `translate(-50%,0) rotate(${f.r}deg)` }}>
               <div className="relative h-full overflow-hidden rounded-t-lg bg-raised">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
