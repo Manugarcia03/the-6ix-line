@@ -93,7 +93,9 @@ function TransferInner() {
     photos.forEach((p) => p.stop_id && (c[p.stop_id] = (c[p.stop_id] ?? 0) + 1));
     return c;
   }, [photos]);
-  const mainStopId = Number(Object.entries(stopCounts).sort((a, b) => b[1] - a[1])[0]?.[0]) || null;
+  const maxCount = Math.max(0, ...Object.values(stopCounts));
+  // most common stop; ties go to the first selected photo's stop
+  const mainStopId = photos.find((p) => p.stop_id != null && stopCounts[p.stop_id] === maxCount)?.stop_id ?? null;
   const mainStop = stops.find((s) => s.id === mainStopId);
   const ticketTitle = `${mainStop?.name ?? "The ride"} · ${photos.length} photo${photos.length === 1 ? "" : "s"}`;
 
@@ -262,7 +264,7 @@ function TransferInner() {
 
         <aside className="card h-fit space-y-5 overflow-hidden p-5 lg:sticky lg:top-6">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/brand/ribbon.webp" alt="" aria-hidden className="-mx-5 -mt-5 mb-1 h-12 w-[calc(100%+2.5rem)] object-cover object-[0%_70%]" />
+          <img src="/brand/ribbon.webp" alt="" aria-hidden className="-mx-5 -mt-5 mb-1 block h-12 w-[calc(100%+2.5rem)] max-w-none object-cover object-[0%_70%]" />
           <h2 className="font-display text-xl font-semibold">Format &amp; share</h2>
           <div>
             <p className="label mb-2">Format for</p>
