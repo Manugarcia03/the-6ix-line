@@ -27,8 +27,8 @@ export default function LineTimeline({ stops, counts, active, onPick }: {
                     <span className={`block rounded-full border-[3px] border-cream transition group-hover:scale-110 ${on ? "h-7 w-7 -mt-1" : "mt-[2px] h-4 w-4"}`} style={{ background: s.color }} />
                     {i === pigeonAt && (
                       // feet sit at 55.6% across and 91.5% down the SVG, so offset to land them on the dot
-                      <span className="p6-perch pointer-events-none absolute bottom-[calc(100%-4px)] left-1/2 block" style={{ transform: "translateX(-55.6%)" }}>
-                        <Mascot className="h-12 w-auto" />
+                      <span className="p6-perch pointer-events-none absolute bottom-[calc(100%-4px)] left-1/2 block w-max" style={{ transform: "translateX(-55.6%)" }}>
+                        <Mascot className="h-12 w-auto max-w-none" />
                       </span>
                     )}
                   </span>
