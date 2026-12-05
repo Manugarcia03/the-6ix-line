@@ -321,7 +321,7 @@ function TransferInner() {
       </div>
 
       {showQr && share && (
-        <div className="fixed inset-0 z-50 grid place-items-center bg-black/70 p-6" onClick={() => setShowQr(false)}>
+        <div className="fixed inset-0 z-50 grid place-items-center overflow-y-auto bg-black/80 p-6" onClick={() => setShowQr(false)}>
           <div className="w-full max-w-xs" onClick={(e) => e.stopPropagation()}>
             <TicketCard cover={cur ? publicUrl(cur.thumb_path ?? cur.storage_path) : undefined} title={ticketTitle}
               meta={`${photos.length} photos${line ? ` · Line ${line.letter} · ${line.team}` : ""}`} stops={stops} activeStopId={mainStopId}

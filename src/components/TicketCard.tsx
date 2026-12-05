@@ -21,7 +21,7 @@ export default function TicketCard({ cover, title, meta, stops, activeStopId, ur
       </div>
       <div className="flex min-w-0 flex-1 items-center gap-4 p-4">
         <div className="min-w-0 flex-1">
-          <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-sun">{wide ? "Link preview · " : ""}{APP_NAME} · Transfer</p>
+          <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-sun">{wide ? "Link preview · Transfer" : `${APP_NAME} · Transfer`}</p>
           <p className="mt-1 truncate font-display text-xl font-bold">{title}</p>
           <p className="text-xs text-muted">{meta}</p>
           {line.length > 0 && (
