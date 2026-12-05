@@ -13,8 +13,8 @@ export default function LineTimeline({ stops, counts, active, onPick }: {
     <div>
       <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-muted">Jump to a moment · tap a stop to see its photos</p>
       <div className="no-scrollbar -mx-4 overflow-x-auto px-4 md:mx-0 md:px-0">
-        <div className="relative min-w-[560px] pt-16">
-          <div className="absolute left-4 right-4 top-[74px] h-[3px] bg-cream" />
+        <div className="relative min-w-[600px] px-7 pt-16">
+          <div className="absolute left-11 right-11 top-[74px] h-[3px] bg-cream" />
           <div className="relative flex justify-between">
             {stops.map((s, i) => {
               const on = active.includes(s.id);
