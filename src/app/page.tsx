@@ -101,7 +101,7 @@ export default function Splash() {
                 })()}
               </div>
               {isCenter && (
-                <span aria-hidden className="p6-anim pointer-events-none absolute -top-[46px] right-[4%] z-[2] block md:-top-[58px]" style={{ animation: "p6-pop 520ms cubic-bezier(.3,1.6,.5,1) 2100ms both" }}>
+                <span aria-hidden className="p6-anim pointer-events-none absolute -top-[46px] left-1/2 z-[2] ml-[22px] block md:-top-[58px] md:ml-[28px]" style={{ animation: "p6-pop 520ms cubic-bezier(.3,1.6,.5,1) 2100ms both" }}>
                   <span className="absolute -bottom-[3px] left-1/2 h-2 w-[140%] -translate-x-1/2 rounded-[50%] bg-cream/30 blur-[0.5px]" />
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src="/brand/bubble-tea.svg" alt="" className="relative h-[42px] w-auto max-w-none rotate-[6deg] md:h-[54px]" />

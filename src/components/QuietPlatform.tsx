@@ -4,12 +4,12 @@ import Mascot from "./Mascot";
 export default function QuietPlatform({ label = "Next stop", title = "your first photo" }: { label?: string; title?: string }) {
   return (
     <div className="mx-auto flex w-full max-w-md flex-col items-center pt-6 text-center">
-      <div className="flex items-end gap-2">
+      <div className="flex items-end">
         <span className="relative block">
           <span aria-hidden className="absolute bottom-[5%] left-[20%] h-3 w-[66%] rounded-[50%] bg-cream/30 blur-[0.5px]" />
           <Mascot className="relative h-28 w-auto md:h-36" />
         </span>
-        <span className="relative mb-[9px] block md:mb-[12px]">
+        <span className="relative -ml-7 mb-[9px] block md:-ml-9 md:mb-[12px]">
           <span aria-hidden className="absolute -bottom-1 left-1/2 h-2 w-[150%] -translate-x-1/2 rounded-[50%] bg-cream/30 blur-[0.5px]" />
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/brand/bubble-tea.svg" alt="" aria-hidden className="relative h-12 w-auto md:h-14" />
