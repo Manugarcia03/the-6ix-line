@@ -11,6 +11,7 @@ import FilterSheet from "@/components/FilterSheet";
 import LineTimeline from "@/components/LineTimeline";
 import PhotoViewer from "@/components/PhotoViewer";
 import Logo from "@/components/Logo";
+import QuietPlatform from "@/components/QuietPlatform";
 import { EVENT_NAME } from "@/lib/config";
 
 export default function MapPage() {
@@ -153,11 +154,10 @@ function MapInner() {
       {loading && raw.length === 0 ? (
         <div className="mt-8 grid grid-cols-2 gap-2 md:grid-cols-4">{Array.from({ length: 8 }).map((_, i) => <div key={i} className="aspect-square animate-pulse rounded-xl bg-surface" />)}</div>
       ) : photos.length === 0 ? (
-        <div className="card mt-8 flex flex-col items-center gap-3 px-6 py-14 text-center">
-          <span className="grid h-12 w-12 place-items-center rounded-full bg-signal font-display text-lg font-bold">6</span>
-          <p className="font-display text-lg font-semibold">{all.length === 0 ? "No one has boarded yet" : "No stops match that"}</p>
-          <p className="max-w-xs text-sm text-muted">{all.length === 0 ? "Be the first to drop photos from the weekend." : "Try fewer filters or another search."}</p>
-          {all.length === 0 ? <Link href="/board" className="btn-cream mt-2">Board photos</Link> : <button onClick={() => { setF(EMPTY_FILTERS); setQ(""); }} className="btn-ghost mt-2">Clear filters</button>}
+        <div className="mt-8 flex flex-col items-center gap-3 text-center">
+          <QuietPlatform title={all.length === 0 ? "your first photo" : "no matches here"} label={all.length === 0 ? "Next stop" : "Quiet platform"} />
+          <p className="mt-2 max-w-xs text-sm text-muted">{all.length === 0 ? "Board your first photos and they show up here, sorted by stop." : "Try fewer filters or another search."}</p>
+          {all.length === 0 ? <Link href="/board" className="btn-cream">Board photos</Link> : <button onClick={() => { setF(EMPTY_FILTERS); setQ(""); }} className="btn-ghost">Clear filters</button>}
         </div>
       ) : (
         groups.map((g) => (

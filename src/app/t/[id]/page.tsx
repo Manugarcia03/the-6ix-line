@@ -1,14 +1,19 @@
 "use client";
-import { use, useEffect, useState } from "react";
+import { use, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { Download } from "lucide-react";
 import { supabase, publicUrl } from "@/lib/supabase";
 import type { Photo, Share } from "@/lib/types";
 import Logo from "@/components/Logo";
+import TicketCard from "@/components/TicketCard";
+import QuietPlatform from "@/components/QuietPlatform";
+import { useLines, useStops } from "@/lib/useData";
 import { EVENT_NAME } from "@/lib/config";
 
 export default function TicketPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
+  const stops = useStops();
+  const lines = useLines();
   const [share, setShare] = useState<Share | null | undefined>(undefined);
   const [photos, setPhotos] = useState<Photo[]>([]);
   useEffect(() => {
@@ -19,6 +24,12 @@ export default function TicketPage({ params }: { params: Promise<{ id: string }>
       setPhotos(((data as Share).photo_ids.map((pid) => (ps as Photo[] | null)?.find((p) => p.id === pid)).filter(Boolean) as Photo[]));
     });
   }, [id]);
+  const mainStopId = useMemo(() => {
+    const c: Record<number, number> = {};
+    photos.forEach((p) => p.stop_id && (c[p.stop_id] = (c[p.stop_id] ?? 0) + 1));
+    return Number(Object.entries(c).sort((a, b) => b[1] - a[1])[0]?.[0]) || null;
+  }, [photos]);
+  const line = lines.find((l) => l.letter === photos[0]?.route);
   const ratio = share?.ratio && share.ratio !== "original" ? share.ratio.replace(":", "/") : undefined;
   return (
     <div className="mx-auto min-h-dvh max-w-5xl px-4 py-6 md:px-8">
@@ -27,17 +38,16 @@ export default function TicketPage({ params }: { params: Promise<{ id: string }>
         <span className="font-mono text-[10px] text-muted">{EVENT_NAME}</span>
       </header>
       {share === undefined ? <p className="mt-16 text-center text-muted">Loading ticket…</p> : share === null ? (
-        <p className="mt-16 text-center text-muted">This transfer ticket expired or doesn&apos;t exist.</p>
+        <div className="mt-10"><QuietPlatform label="Ticket expired" title="this train has left" /></div>
       ) : (
         <>
-          <div className="mt-8 flex flex-wrap items-end justify-between gap-3 rounded-2xl bg-cream p-5 text-ink">
-            <div>
-              <p className="font-mono text-[10px] uppercase tracking-widest opacity-60">Transfer ticket · {share.id}</p>
-              <h1 className="font-display text-2xl font-bold">{photos.length} photos from the ride</h1>
-            </div>
-            <span className="rounded-full bg-signal px-3 py-1 font-mono text-[11px] text-white">{share.ratio ?? "original"} · {share.format?.toUpperCase()}</span>
+          <div className="mx-auto mt-8 max-w-md">
+            <TicketCard cover={photos[0] ? publicUrl(photos[0].thumb_path ?? photos[0].storage_path) : undefined}
+              title={share.note ?? `${photos.length} photos from the ride`}
+              meta={`${photos.length} photos · ${share.ratio ?? "original"} · ${share.format?.toUpperCase()}${line ? ` · Line ${line.letter}` : ""}`}
+              stops={stops} activeStopId={mainStopId} lineColor={line?.color} lineLetter={line?.letter} />
           </div>
-          <div className="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-3">
+          <div className="mt-6 grid grid-cols-2 gap-2 sm:grid-cols-3">
             {photos.map((p) => (
               <a key={p.id} href={publicUrl(p.storage_path)} target="_blank" rel="noreferrer" className="group relative overflow-hidden rounded-xl bg-surface"
                 style={{ aspectRatio: ratio ?? (p.width && p.height ? `${p.width}/${p.height}` : "1") }}>

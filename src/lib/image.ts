@@ -37,15 +37,17 @@ export async function resizeImage(img: HTMLImageElement, maxEdge: number, type: 
   return { blob: await canvasBlob(c, type, quality), width: w, height: h };
 }
 
-/** Center-crop (with focal offset 0..1) to ratio, export. */
+/** Crop to ratio around a focal point (0..1 each axis), export. Re-encoding drops EXIF/GPS. */
 export async function cropToRatio(
   img: HTMLImageElement,
   ratio: { w: number; h: number } | null,
   type: OutFormat,
   quality: number,
-  focusY = 0.5,
+  focus: { x: number; y: number } | number = 0.5,
   maxEdge = 2160,
+  frame?: { color: string; label: string },
 ) {
+  const f = typeof focus === "number" ? { x: 0.5, y: focus } : focus;
   const iw = img.naturalWidth;
   const ih = img.naturalHeight;
   let sx = 0, sy = 0, sw = iw, sh = ih;
@@ -53,10 +55,10 @@ export async function cropToRatio(
     const target = ratio.w / ratio.h;
     if (iw / ih > target) {
       sw = Math.round(ih * target);
-      sx = Math.round((iw - sw) / 2);
+      sx = Math.round((iw - sw) * f.x);
     } else {
       sh = Math.round(iw / target);
-      sy = Math.round((ih - sh) * focusY);
+      sy = Math.round((ih - sh) * f.y);
     }
   }
   const scale = Math.min(1, maxEdge / Math.max(sw, sh));
@@ -68,7 +70,19 @@ export async function cropToRatio(
     ctx.fillStyle = "#fff";
     ctx.fillRect(0, 0, c.width, c.height);
   }
-  ctx.drawImage(img, sx, sy, sw, sh, 0, 0, c.width, c.height);
+  if (frame) {
+    const b = Math.round(c.width * 0.035);
+    const bottom = Math.round(b * 2.6);
+    ctx.fillStyle = frame.color;
+    ctx.fillRect(0, 0, c.width, c.height);
+    ctx.drawImage(img, sx, sy, sw, sh, b, b, c.width - 2 * b, c.height - b - bottom);
+    ctx.fillStyle = "#17120f";
+    ctx.font = `bold ${Math.round(bottom * 0.42)}px "Space Grotesk", sans-serif`;
+    ctx.textBaseline = "middle";
+    ctx.fillText(frame.label, b, c.height - bottom / 2);
+  } else {
+    ctx.drawImage(img, sx, sy, sw, sh, 0, 0, c.width, c.height);
+  }
   return canvasBlob(c, type, quality);
 }
 
